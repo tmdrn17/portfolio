@@ -909,6 +909,10 @@ function ContactRemote({ profile }) {
               <button type="submit" disabled={sending} className="btn primary flex-1 justify-center !py-2 !text-[13px]">
                 {sending ? "전송 중…" : "이메일 바로 전송"}
               </button>
+              <button type="button" className="btn !py-2 !px-3 !text-[12px]" title="작성한 메시지 복사"
+                onClick={() => message.trim() ? handleCopy("message", message.trim()) : setStatus({ ok: false, text: "복사할 메시지를 입력해 주세요." })}>
+                {copiedKey === "message" ? "복사됨 ✓" : "메시지 복사"}
+              </button>
               {!WEB3FORMS_KEY && profile.email && (
                 <a href={mailtoHref} className="btn !py-2 !px-3 !text-[12px]" title="기본 메일 앱으로 보내기">메일 앱</a>
               )}
