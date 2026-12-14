@@ -190,6 +190,27 @@
 
   .fade { animation: fade .25s ease-out; }
   @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  /* ── 오른쪽 가운데 플로팅 리모컨 (이메일 바로 전송 · 텍스트 복사) ── */
+  .remote-wrap { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 35; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .remote-fab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line-2);
+                background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); color: var(--ink);
+                font-size: 13px; font-weight: 800; box-shadow: 0 8px 24px -8px rgba(0,0,0,.28); cursor: pointer; transition: border-color .15s, transform .15s; }
+  .remote-fab:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .remote-fab svg { width: 16px; height: 16px; flex: none; }
+  .remote-panel { width: min(310px, calc(100vw - 32px)); padding: 16px; border-radius: var(--radius); border: 1px solid var(--line-2);
+                  background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: blur(14px);
+                  box-shadow: 0 18px 44px -12px rgba(0,0,0,.38); animation: fade .18s ease-out; }
+  .remote-input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface);
+                  color: var(--ink); font-size: 13px; outline: none; transition: border-color .15s; }
+  .remote-input:focus { border-color: var(--accent); }
+  .remote-copy-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 7px 10px;
+                     border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+                     font-size: 12.5px; font-weight: 600; text-align: left; cursor: pointer; transition: border-color .15s; }
+  .remote-copy-btn:hover { border-color: var(--accent); }
+  @media (max-width: 639px) {
+    .remote-wrap { top: auto; bottom: 84px; right: 12px; transform: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -229,6 +250,48 @@ async function loadStrings() {
 }
 
 const img = (id, src) => `../src/${id}/${src}`;
+
+// ── 장면 배경 영상: 파일을 넣은 프로젝트만 적음(경로는 src/<폴더>/ 기준). 없으면 대표 이미지가 배경 ──
+//    예: "01-ODDITY": "images/bg.mp4"  — 소리 없음·10~20초 반복·10MB 안팎
+//    아래 bg.mp4는 Play Video/의 "<프로젝트>_자막없음.mp4"를 소리 없이 720p로 줄인 것
+const BG_VIDEOS = {
+  "01-ODDITY": "video/bg.mp4",
+  "02-WeGotOne": "video/bg.mp4",
+  "03-hotteok-survivor": "video/bg.mp4",
+  "05-AnimalRun": "video/bg.mp4",
+};
+
+// ── 아래 띠의 프로젝트 버튼 그림(로고). 경로는 src/<폴더>/ 기준. 없으면 CARD_IMAGE → 대표 이미지 ──
+//    예: "01-ODDITY": "images/logo.png"
+const LOGOS = {
+};
+
+// 프로젝트 카드·버튼에만 쓰는 이미지(대표 이미지가 작은 틀에서 잘리는 프로젝트). 경로는 custom/ 기준
+const CARD_IMAGE = {
+  "05-AnimalRun": { src: "images/animal_run_icon.jpg", position: "50% 30%" },
+};
+
+// 기능 하나에 더 붙일 그림(그 프로젝트 screenshots[]에 있는 src만). 키 = 기능 제목(highlights[].title)
+const FEATURE_IMAGES = {
+  "01-ODDITY": {
+    "피격 종류와 방향을 애니메이터에 맡기는 피격 반응": ["images/animator_knockdown_blendtree.png", "images/animator_event_sender.png"],
+  },
+  "05-AnimalRun": {
+    "상점 대신 게임 시작 시 동물 · 무기 선택": ["images/augment_select.gif"],
+  },
+};
+
+// 아래 그림 모음을 보이지 않을 프로젝트(그림은 기능 소개 안에서만)
+const NO_GALLERY = new Set(["02-WeGotOne"]);
+
+// ── 오른쪽 리모컨 설정 (Web3Forms 바로 전송 + 원클릭 복사) ──
+// 1) https://web3forms.com 에서 본인 이메일(tmdrn9810@gmail.com)로 무료 Access Key를 발급받아 아래에 넣으면 메일 앱 없이 바로 전송됩니다.
+// 2) 비워 두면 전송 시 안내와 함께 기본 메일 앱(mailto:)으로 보낼 수 있도록 동작합니다.
+const WEB3FORMS_KEY = "";
+// 리모컨에서 원클릭 복사할 추가 텍스트 목록 (이메일은 profile.md에서 자동으로 맨 위에 추가됩니다)
+const QUICK_COPY_TEXTS = [
+  // { label: "전화번호", text: "010-0000-0000" },
+];
 
 // ── 장면 배경 영상: 파일을 넣은 프로젝트만 적음(경로는 src/<폴더>/ 기준). 없으면 대표 이미지가 배경 ──
 //    예: "01-ODDITY": "images/bg.mp4"  — 소리 없음·10~20초 반복·10MB 안팎
@@ -754,6 +817,131 @@ function ProjectScenes({ projects, S, active, setActive, onPlay, onDetail, scrol
   );
 }
 
+// ── 오른쪽 가운데 플로팅 리모컨 (원클릭 복사 + Web3Forms 바로 전송) ──
+function ContactRemote({ profile }) {
+  const [open, setOpen] = useState(false);
+  const [copiedKey, setCopiedKey] = useState("");
+  const [sender, setSender] = useState("");
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState(null); // { ok, text }
+
+  const copyItems = [
+    ...(profile.email ? [{ label: "이메일", text: profile.email }] : []),
+    ...QUICK_COPY_TEXTS.filter(x => x && x.text),
+  ];
+
+  const handleCopy = async (key, text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+    }
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(k => (k === key ? "" : k)), 1800);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!message.trim()) {
+      setStatus({ ok: false, text: "메시지를 입력해 주세요." });
+      return;
+    }
+    if (!WEB3FORMS_KEY) {
+      setStatus({
+        ok: false,
+        text: "Web3Forms 키가 아직 설정되지 않았습니다. 아래 [메일 앱으로 보내기]를 이용하거나 키를 등록해 주세요.",
+      });
+      return;
+    }
+    setSending(true);
+    setStatus(null);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `[포트폴리오 문의] ${sender.trim() || "방문자"}`,
+          from_name: sender.trim() || "포트폴리오 방문자",
+          email: sender.trim() || undefined,
+          message: message.trim(),
+        }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setStatus({ ok: true, text: "전송되었습니다! 확인 후 빠르게 답장드리겠습니다." });
+        setSender("");
+        setMessage("");
+      } else {
+        setStatus({ ok: false, text: json.message || "전송에 실패했습니다. 잠시 후 다시 시도해 주세요." });
+      }
+    } catch {
+      setStatus({ ok: false, text: "네트워크 오류로 전송하지 못했습니다." });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const mailtoHref = profile.email
+    ? `mailto:${profile.email}?subject=${encodeURIComponent("[포트폴리오 문의]")}&body=${encodeURIComponent((sender ? `보내는 분: ${sender}\n\n` : "") + message)}`
+    : "#";
+
+  return (
+    <aside className="remote-wrap no-print" aria-label="빠른 연락 리모컨">
+      {open && (
+        <div className="remote-panel" role="dialog" aria-label="빠른 연락 및 복사">
+          <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b line">
+            <span className="font-extrabold text-[13.5px] ink">빠른 연락 · 복사</span>
+            <button type="button" className="text-sm muted hover:opacity-80 px-1" aria-label="리모컨 닫기" onClick={() => setOpen(false)}>✕</button>
+          </div>
+
+          {copyItems.length > 0 && (
+            <div className="space-y-1.5 mb-3.5">
+              {copyItems.map((it, idx) => {
+                const k = `${idx}-${it.label}`;
+                const done = copiedKey === k;
+                return (
+                  <button key={k} type="button" className="remote-copy-btn" onClick={() => handleCopy(k, it.text)} title={`${it.text} 복사`}>
+                    <span className="truncate"><b className="mr-1.5">{it.label}</b><span className="muted">{it.text}</span></span>
+                    <span className="accent shrink-0 font-bold">{done ? "복사됨 ✓" : "복사"}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-2">
+            <input type="text" className="remote-input" placeholder="회신받을 이메일 또는 성함" value={sender} onChange={e => setSender(e.target.value)} />
+            <textarea className="remote-input resize-none" rows={3} placeholder="보내실 메시지를 입력해 주세요" value={message} onChange={e => setMessage(e.target.value)} />
+            {status && (
+              <p className={"text-[12px] leading-snug " + (status.ok ? "accent font-semibold" : "text-red-500")}>{status.text}</p>
+            )}
+            <div className="flex items-center gap-2 pt-0.5">
+              <button type="submit" disabled={sending} className="btn primary flex-1 justify-center !py-2 !text-[13px]">
+                {sending ? "전송 중…" : "이메일 바로 전송"}
+              </button>
+              {!WEB3FORMS_KEY && profile.email && (
+                <a href={mailtoHref} className="btn !py-2 !px-3 !text-[12px]" title="기본 메일 앱으로 보내기">메일 앱</a>
+              )}
+            </div>
+          </form>
+        </div>
+      )}
+      <button type="button" className="remote-fab" aria-expanded={open} onClick={() => setOpen(v => !v)}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+        <span>{open ? "닫기" : "빠른 연락"}</span>
+      </button>
+    </aside>
+  );
+}
+
 // ── 페이지 ──
 function App() {
   const [data, setData] = useState(null);
@@ -842,6 +1030,8 @@ function App() {
         </nav>
         <button type="button" className="icon-btn" data-mode-toggle aria-label="라이트·다크 바꾸기"></button>
       </header>
+
+      <ContactRemote profile={profile} />
 
       {tab === "projects" && (
         <ProjectScenes projects={projects} S={S} active={active} setActive={setActive} scrollRef={scrollRef} locked={!!(player || detailId)}
