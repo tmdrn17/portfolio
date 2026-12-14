@@ -190,6 +190,7 @@
 
   .fade { animation: fade .25s ease-out; }
   @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
   /* ── 오른쪽 가운데 플로팅 리모컨 (이메일 바로 전송 · 텍스트 복사) ── */
   .remote-wrap { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 35; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
   .remote-fab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line-2);
@@ -211,6 +212,21 @@
     .remote-wrap { top: auto; bottom: 84px; right: 12px; transform: none; }
   }
 
+  /* ── 포트폴리오 PDF 인쇄 (슬라이드와 동일한 16:9 장면 단위) ── */
+  @page { size: 1280px 720px; margin: 0 !important; }
+  @media print {
+    html, body { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important;
+                 margin: 0 !important; padding: 0 !important; background: var(--bg) !important; }
+    .topbar, .scenebar, .next, .remote-wrap, .overlay, .drawer, .no-print { display: none !important; }
+    .scenes { position: static !important; inset: auto !important; height: auto !important; overflow: visible !important;
+              scroll-snap-type: none !important; display: block !important; }
+    .scene { width: 1280px !important; height: 720px !important; min-height: 0 !important; max-height: none !important;
+             overflow: hidden !important; margin: 0 auto !important; break-inside: avoid; break-after: page; page-break-after: always;
+             print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .scene:last-child { break-after: auto; page-break-after: auto; }
+    .scene .stage > *, .scene .me-stack { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .scene .bg { transform: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -250,39 +266,6 @@ async function loadStrings() {
 }
 
 const img = (id, src) => `../src/${id}/${src}`;
-
-// ── 장면 배경 영상: 파일을 넣은 프로젝트만 적음(경로는 src/<폴더>/ 기준). 없으면 대표 이미지가 배경 ──
-//    예: "01-ODDITY": "images/bg.mp4"  — 소리 없음·10~20초 반복·10MB 안팎
-//    아래 bg.mp4는 Play Video/의 "<프로젝트>_자막없음.mp4"를 소리 없이 720p로 줄인 것
-const BG_VIDEOS = {
-  "01-ODDITY": "video/bg.mp4",
-  "02-WeGotOne": "video/bg.mp4",
-  "03-hotteok-survivor": "video/bg.mp4",
-  "05-AnimalRun": "video/bg.mp4",
-};
-
-// ── 아래 띠의 프로젝트 버튼 그림(로고). 경로는 src/<폴더>/ 기준. 없으면 CARD_IMAGE → 대표 이미지 ──
-//    예: "01-ODDITY": "images/logo.png"
-const LOGOS = {
-};
-
-// 프로젝트 카드·버튼에만 쓰는 이미지(대표 이미지가 작은 틀에서 잘리는 프로젝트). 경로는 custom/ 기준
-const CARD_IMAGE = {
-  "05-AnimalRun": { src: "images/animal_run_icon.jpg", position: "50% 30%" },
-};
-
-// 기능 하나에 더 붙일 그림(그 프로젝트 screenshots[]에 있는 src만). 키 = 기능 제목(highlights[].title)
-const FEATURE_IMAGES = {
-  "01-ODDITY": {
-    "피격 종류와 방향을 애니메이터에 맡기는 피격 반응": ["images/animator_knockdown_blendtree.png", "images/animator_event_sender.png"],
-  },
-  "05-AnimalRun": {
-    "상점 대신 게임 시작 시 동물 · 무기 선택": ["images/augment_select.gif"],
-  },
-};
-
-// 아래 그림 모음을 보이지 않을 프로젝트(그림은 기능 소개 안에서만)
-const NO_GALLERY = new Set(["02-WeGotOne"]);
 
 // ── 오른쪽 리모컨 설정 (Web3Forms 바로 전송 + 원클릭 복사) ──
 // 1) https://web3forms.com 에서 본인 이메일(tmdrn9810@gmail.com)로 무료 Access Key를 발급받아 아래에 넣으면 메일 앱 없이 바로 전송됩니다.
@@ -1018,6 +1001,14 @@ function App() {
   const vProject = vSel.id && projects.find(p => p.id === vSel.id);
   const over = tab === "projects";   // 프로젝트 탭: 장면 위에 비치는 머리 막대(밝은 톤)
   const openDetail = id => { setPlayer(null); setDetailId(id); };
+  const handlePrintPdf = () => {
+    if (tab !== "projects") {
+      setTab("projects");
+      setTimeout(() => window.print(), 120);
+    } else {
+      window.print();
+    }
+  };
 
   return (
     <>
@@ -1028,6 +1019,7 @@ function App() {
             <button key={t.id} role="tab" aria-selected={tab === t.id} className="tab" onClick={() => { setTab(t.id); window.scrollTo(0, 0); }}>{t.label}</button>
           ))}
         </nav>
+        <button type="button" className="ghost !py-1.5 !px-3 !text-[12.5px]" onClick={handlePrintPdf} title="포트폴리오 페이지를 PDF로 저장 (Chrome/Edge에서 'PDF로 저장' 선택)">PDF로 저장</button>
         <button type="button" className="icon-btn" data-mode-toggle aria-label="라이트·다크 바꾸기"></button>
       </header>
 
