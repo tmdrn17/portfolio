@@ -270,7 +270,7 @@ const img = (id, src) => `../src/${id}/${src}`;
 // ── 오른쪽 리모컨 설정 (Web3Forms 바로 전송 + 원클릭 복사) ──
 // 1) https://web3forms.com 에서 본인 이메일(tmdrn9810@gmail.com)로 무료 Access Key를 발급받아 아래에 넣으면 메일 앱 없이 바로 전송됩니다.
 // 2) 비워 두면 전송 시 안내와 함께 기본 메일 앱(mailto:)으로 보낼 수 있도록 동작합니다.
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "f3eb8ebc-f0bc-49bc-b9a7-a2fdf6701258";
 // 리모컨에서 원클릭 복사할 추가 텍스트 목록 (이메일은 profile.md에서 자동으로 맨 위에 추가됩니다)
 const QUICK_COPY_TEXTS = [
   // { label: "전화번호", text: "010-0000-0000" },
@@ -843,16 +843,18 @@ function ContactRemote({ profile }) {
     setSending(true);
     setStatus(null);
     try {
+      const senderVal = sender.trim();
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: `[포트폴리오 문의] ${senderVal || "방문자"}`,
+        from_name: senderVal || "포트폴리오 방문자",
+        message: message.trim(),
+      };
+      if (/@/.test(senderVal)) payload.email = senderVal;
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `[포트폴리오 문의] ${sender.trim() || "방문자"}`,
-          from_name: sender.trim() || "포트폴리오 방문자",
-          email: sender.trim() || undefined,
-          message: message.trim(),
-        }),
+        body: JSON.stringify(payload),
       });
       const json = await res.json();
       if (json.success) {
