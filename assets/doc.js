@@ -67,14 +67,18 @@
     ...(p.links?.extra || []).filter((l) => PF.isUrl(l.url)).map((l) => link({ href: l.url, label: ico(l.url) + esc(l.label), kind: 'external', cls: 'btn' })),
   ].filter(Boolean);
   const deckBtn = link({ href: deckUrl(), label: T('name.deck'), kind: 'page', cls: 'btn primary' });
-  const tags = (p.tags || []).length ? `<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
+  // 프로젝트 문서 .md 내려받기(수강생 요청 2026-12-18) — 같은 탭, download 속성으로 파일 저장. 이름: "<프로젝트 제목> - 프로젝트 문서.md"
+  //   그림은 md 안의 상대경로(images/…)라 내려받은 파일만 따로 열면 보이지 않을 수 있음
+  const mdName = `${String(p.title || id).replace(/[\\/:*?"<>|]+/g, ' ').trim()} - 프로젝트 문서.md`;
+  const mdBtn = p.doc ? link({ href: srcPath(p.doc), label: '⬇ ' + T('doc.download-md'), kind: 'download', cls: 'btn md-dl', attrs: `download="${esc(mdName)}"` }) : '';
+  const tags = (p.tags || []).length ?`<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
 
   root.innerHTML = `
     <header class="doc-head">
       <div class="doc-head-in">
         <p class="crumb">${link({ href: 'index.html', label: T('ui.back'), kind: 'page' })}<span aria-hidden="true">›</span><b>${esc(p.title)} — ${T('name.doc')}</b></p>
         <nav class="head-nav" aria-label="프로젝트 링크">
-          ${deckBtn}${ext.join('')}
+          ${deckBtn}${ext.join('')}${mdBtn}
           <span class="newtab-note">${T('ui.newtab')}</span>
         </nav>
         <button type="button" class="mode-btn" data-mode-toggle></button>
@@ -91,7 +95,7 @@
           <dl class="meta-line">${metaRows}</dl>
           ${tags}
           <details class="glance" id="glance"><summary>${T('doc.glance')}</summary>
-            <div class="glance-body"><div class="actions">${deckBtn}${ext.join('')}</div>
+            <div class="glance-body"><div class="actions">${deckBtn}${ext.join('')}${mdBtn}</div>
             <p class="newtab-note">${T('doc.deck-note')}</p></div>
           </details>
         </div>
@@ -99,7 +103,7 @@
       </main>
       <aside class="rail" aria-label="프로젝트 정보">
         <section class="rail-card"><p class="rail-title">${T('doc.rail-project')}</p><dl class="rail-meta">${metaRows}</dl>
-          <div class="actions">${deckBtn}${ext.join('')}</div></section>
+          <div class="actions">${deckBtn}${ext.join('')}${mdBtn}</div></section>
         <section class="rail-card" id="rail-now" aria-live="polite"><p class="rail-title">${T('doc.rail-now')}</p><p class="now-title">—</p><div class="now-body"></div></section>
         <section class="rail-card rail-misc">
           ${link({ href: srcPath(p.doc), label: T('doc.raw-md'), kind: 'file' })}
