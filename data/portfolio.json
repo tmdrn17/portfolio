@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-27",
+  "generatedAt": "2026-12-21",
   "profile": {
     "name": "김승구",
     "nameEn": "",
-    "headline": "",
-    "intro": "끝까지 파고드는 개발자\n코드를 한 번에 이해하는 편은 아니지만, 막히는 개념은 작은 프로그램으로 직접 만들어 보며 끝까지 파고듭니다.\n게임을 제대로 설계하려면 게임이 실제로 어떻게 움직이는지부터 알아야 한다고 생각해 프로그래밍을 택했고, 지금은 플레이어가 직접 탐험할 세계와 그 안에서 새로운 경험을 주는 기믹을 만드는 일을 가장 좋아합니다.",
+    "headline": "직접 만들어 증명하고, 피드백과 학습으로 끝까지 완성하는 개발자",
+    "intro": "직접 만들어 증명하고, 피드백과 학습으로 끝까지 완성하는 개발자\n새로운 개념은 작은 프로그램과 비교 학습으로 원리를 확인하고, 받은 피드백은 구조 개선과 직접 검수로 완성도를 높입니다.\n기준 문서와 검수 루프로 AI와 협업하며, Unity(C#) 기반의 구현 역량을 MapleStory Worlds(mLua) 생태계로 확장하고 있습니다.",
     "email": "tmdrn9810@gmail.com",
     "github": "https://github.com/tmdrn17",
     "links": [
@@ -68,35 +68,48 @@
       ]
     },
     {
+      "name": "MSW · mLua · Lua",
+      "evidence": [
+        {
+          "text": "호떡 서바이버를 Unity(C#)에서 MSW(mLua)로 포팅하고 외부 피드백 기반 v2~v4(액티브 8종·패시브 8종·합성 5종·동시 적 150마리·9×9 장애물 청크)로 고도화",
+          "project": "03-hotteok-survivor"
+        },
+        {
+          "text": "Unity(C# MonoBehaviour) ↔ MSW(mLua @Logic·Lua 테이블·클라이언트 실행 공간) 비교 문서 작성 및 Gemini·NotebookLM 기반 순수 Lua·mLua 체계적 학습 진행 중",
+          "project": "03-hotteok-survivor"
+        }
+      ]
+    },
+    {
       "name": "협업 · Git · Fork",
       "evidence": [
         {
-          "text": "기능별 브랜치·버그 수정 브랜치를 나눠 작업하고, 씬·프리팹·폰트 에셋 충돌을 직접 해결",
+          "text": "기능별·버그 수정 브랜치를 분리해 작업하고, 메인 씬·프리팹·폰트 에셋 충돌을 직접 머지해 해결",
           "project": "02-WeGotOne"
         },
         {
-          "text": "AI가 팀 원격 브랜치에 푸시한 일 뒤로 커밋·푸시는 AI에 맡기지 않는 규칙을 정함",
+          "text": "AI 원격 무단 푸시 사고 이후 '커밋·푸시는 사람 최종 검증 후 직접 수행' 규칙 정립",
           "project": "01-ODDITY"
         }
       ]
     },
     {
-      "name": "AI 활용 · Claude Code · NotebookLM",
+      "name": "AI 활용 · Claude Code · Gemini · NotebookLM",
       "evidence": [
         {
-          "text": "미션 UI 조립·로비 자동 배치 에디터 툴을 Claude Code로 제작",
-          "project": "01-ODDITY"
-        },
-        {
-          "text": "동물 프리팹 파이프라인과 맵 테마 청크·적 대량 제작에 Claude Code 사용",
-          "project": "05-AnimalRun"
-        },
-        {
-          "text": "기준·분배·검증은 직접 하고, 기준대로 코드를 바꾸는 반복 리팩터링을 Claude Code에 맡김",
+          "text": "기준 문서(style.md)·7개 묶음·모델 난도별 분배(Opus/Sonnet/Haiku)로 스크립트 72개(C# 80파일, 코드량 -16%)·씬/프리팹 47개 무충돌 리팩터링(컴파일 에러 0건)",
           "project": "04-jaljayo"
         },
         {
-          "text": "강의 자료를 넣은 NotebookLM에 설계를 묻고, 공간 분할 격자·다단히트 방지 설명을 받음",
+          "text": "MSW 포팅·고도화 과정에서 워터마크 제거·UI 비율 복원·예약 영역 회피(ui_lint 경고 0건) 직접 검수 및 전역 재발 방지 규칙 축적",
+          "project": "03-hotteok-survivor"
+        },
+        {
+          "text": "미션 UI 조립·로비 자동 배치 에디터 툴 제작 및 커밋 단위 AI/직접 작성 영역 분리 기록",
+          "project": "01-ODDITY"
+        },
+        {
+          "text": "강의 자료·Unity↔MSW 비교 문서를 NotebookLM·Gemini로 구조화해 공간 분할·Lua/mLua·CS 기본기 학습",
           "project": "03-hotteok-survivor"
         }
       ]
@@ -104,9 +117,9 @@
   ],
   "projects": [
     "03-hotteok-survivor",
-    "02-WeGotOne",
+    "04-jaljayo",
     "01-ODDITY",
-    "05-AnimalRun",
-    "04-jaljayo"
+    "02-WeGotOne",
+    "05-AnimalRun"
   ]
 }

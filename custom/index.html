@@ -931,6 +931,228 @@ function ContactRemote({ profile }) {
   );
 }
 
+// ── 한눈에 보기 (면접관 1분 스캔 요약) ──
+function SummaryPanel({ profile, projects, onDetail, onGoProject }) {
+  const METRICS = [
+    { num: "Unity → MSW", label: "호떡 서바이버 mLua 포팅 · 외부 피드백 v2~v4 고도화" },
+    { num: "72개 / 47개", label: "잘자요 스크립트·씬/프리팹 무충돌 리팩터링 (코드 -16%)" },
+    { num: "0건", label: "리팩터링 컴파일·병합 충돌 · MSW Maker 빌드/LSP 오류" },
+    { num: "5개 완주", label: "팀장 1 · 학원 팀원 2 · 개인 2 (기획·구현·포팅·검수)" },
+  ];
+  return (
+    <div className="space-y-12">
+      <section className="panel p-6 sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="eyebrow">EXECUTIVE SUMMARY · 1-MINUTE SCAN</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold mt-2">{profile.headline || profile.name}</h2>
+            <p className="mt-3 text-[15px] leading-relaxed muted">
+              {profile.intro ? profile.intro.split("\n").slice(1).join(" ") : ""}
+            </p>
+          </div>
+          <a href="../김승구-포트폴리오-요약본.pdf" target="_blank" rel="noopener" className="btn primary shrink-0">
+            인쇄용 4p 요약 PDF 열기 ↗
+          </a>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mt-6">
+          {METRICS.map((m, idx) => (
+            <div key={idx} className="rounded-xl border line p-4" style={{ background: "var(--bg)" }}>
+              <p className="text-lg sm:text-xl font-extrabold accent">{m.num}</p>
+              <p className="text-[12.5px] leading-snug muted mt-1">{m.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="flex items-end justify-between gap-4 mb-4">
+          <div>
+            <p className="eyebrow">PROJECTS AT A GLANCE</p>
+            <h3 className="text-2xl font-extrabold mt-1">프로젝트 한눈에 비교</h3>
+          </div>
+          <span className="text-[12.5px] muted">클릭하면 상세 패널 또는 기술문서로 바로 이동합니다</span>
+        </div>
+        <div className="panel overflow-x-auto">
+          <table className="w-full text-left border-collapse text-[13.5px]">
+            <thead>
+              <tr className="border-b line" style={{ background: "var(--surface)" }}>
+                <th className="py-3 px-4 font-extrabold ink whitespace-nowrap">프로젝트</th>
+                <th className="py-3 px-4 font-extrabold ink whitespace-nowrap">환경 · 형태</th>
+                <th className="py-3 px-4 font-extrabold ink">내 역할</th>
+                <th className="py-3 px-4 font-extrabold ink">핵심 구현 · 성과</th>
+                <th className="py-3 px-4 font-extrabold ink whitespace-nowrap">바로가기</th>
+              </tr>
+            </thead>
+            <tbody>
+              {projects.map((p, idx) => {
+                const env = (p.meta || []).find(m => m.label === "환경")?.value || "";
+                const period = (p.meta || []).find(m => m.label === "기간")?.value || "";
+                const topH = (p.highlights || []).slice(0, 2).map(h => h.title).join(" · ");
+                return (
+                  <tr key={p.id} className="border-b line last:border-b-0 align-top">
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <button type="button" className="font-extrabold ink hover:underline text-left" onClick={() => onGoProject(idx + 1)}>
+                        {p.title}
+                      </button>
+                      <div className="text-[11.5px] muted mt-0.5">{period}</div>
+                    </td>
+                    <td className="py-3.5 px-4 text-[12.5px] muted">
+                      <div>{env}</div>
+                      <div className="mt-0.5">{p.team?.size}</div>
+                    </td>
+                    <td className="py-3.5 px-4 text-[13px] max-w-[260px]">{p.team?.role}</td>
+                    <td className="py-3.5 px-4 text-[13px] max-w-[300px]">
+                      <div className="font-semibold ink">{topH}</div>
+                      <div className="text-[12px] muted mt-1">{p.tagline}</div>
+                    </td>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <div className="flex flex-col gap-1.5">
+                        <button type="button" className="btn !py-1 !px-2.5 !text-[12px] justify-center" onClick={() => onDetail(p.id)}>요약 보기</button>
+                        <a href={`../doc.html?p=${encodeURIComponent(p.id)}`} className="btn !py-1 !px-2.5 !text-[12px] justify-center">상세 문서 ↗</a>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ── AI 협업 방식 (하네스 · 검수 루프 · 모델 분배 · 역할 비교) ──
+function AIWorkflowPanel() {
+  const RULES = [
+    {
+      incident: "프리팹 오버라이드 유실 사고 (잘자요 v2)",
+      rule: "필드명 변경 시 씬·프리팹 YAML 오버라이드 키 동시 치환을 스킬(SKILL.md) 필수 규칙에 추가 → 47개 에셋 오버라이드 유실 0건",
+    },
+    {
+      incident: "에디터 조정값까지 const로 고정한 사고 (잘자요 v2)",
+      rule: "style.md에 '해야 할 일'뿐 아니라 '하지 말아야 할 일·예외 기준([SerializeField] 보존)'을 명시(하네스) → 2차 작업 오적용 차단",
+    },
+    {
+      incident: "AI가 팀 원격 브랜치에 검수 없이 푸시한 사고 (ODDITY)",
+      rule: "'커밋과 푸시는 반드시 사람이 최종 검증 후 직접 수행한다'는 규칙 정립 → 협업 브랜치 안정성 확보",
+    },
+    {
+      incident: "AI 이미지 워터마크·초록 소품 투명화·UI 비율 왜곡 (호떡 MSW)",
+      rule: "워터마크 영역 선마킹 → 테두리 flood-fill 크로마키 → 공통 배율 축소 및 ui_lint L012 경고 0건 검수 파이프라인 정립",
+    },
+  ];
+  const MODELS = [
+    { tier: "상위 모델 · Claude Opus", scope: "구조 설계 · 결합도 해소 · 아키텍처 판단", reason: "복잡한 의존성 분석에만 고비용 모델 집중 투입", case: "잘자요 v2 2차 구조 개선" },
+    { tier: "중간 모델 · Claude Sonnet", scope: "일반 리팩터링 · 기능 포팅 · 모듈 분리", reason: "구현 품질과 토큰 비용의 균형 확보", case: "호떡 서바이버 MSW 포팅, 잘자요 1차" },
+    { tier: "경량 모델 · Claude Haiku", scope: "상수 정리 · 스타일 치환 · 단순 반복 작업", reason: "정형 반복 작업에 저비용 모델 분배로 토큰 절감", case: "잘자요 72개 스크립트 스타일·상수 정리" },
+    { tier: "학습 도구 · Gemini · NotebookLM", scope: "개념 비교 · CS 기본기 · 공식 문서 압축", reason: "전체 코드 탐색 대신 핵심 비교 문서로 컨텍스트 압축", case: "Unity↔MSW 11개 영역 비교 · Lua/mLua 학습" },
+  ];
+  const ROLES = [
+    { proj: "호떡 서바이버 (MSW)", me: "Unity 원형 전체 구현, 외부 피드백 정리, 워터마크·UI 비율 직접 검수, Unity↔MSW 비교 학습", ai: "mLua 포팅 보조, v2~v4 반복 리소스·코드 확장", check: "원본 영상·기획서 대조, Maker 빌드·LSP 오류 0건, 합성 5종 발동 검증" },
+    { proj: "잘자요 v2", me: "style.md 기준 설계, 7개 묶음·모델 분배, 버그 TODO 11건 직접 판단, Unity 검증", ai: "기준 문서에 따른 72개 스크립트(80파일)·47개 씬/프리팹 반복 정리", check: "동결/약속 API 경계 분리, 충돌·컴파일 에러 0건 확인" },
+    { proj: "ODDITY", me: "구르기 커브·Blend Tree·카메라·미션 설계, Git 씬/프리팹 충돌 머지", ai: "미션 UI·로비 배치 에디터 툴 초안, BGM 버그 원인 분석", check: "디버깅 속도 그래프 확인, 커밋·푸시 사람 전용 규칙 적용" },
+    { proj: "애니멀 런", me: "기획·밸런스·전략 패턴·풀링·선분 충돌 핵심 로직 구현", ai: "프리팹 파이프라인, 맵 테마 청크·적 대량 제작 보조", check: "커밋 단위로 AI 작성 영역과 직접 작성 영역 분리 기록" },
+  ];
+  const LOOP = [
+    { step: "01. 기준 · 경계 설계", desc: "사람이 style.md(허용/금지 규칙)와 동결 API·세션 범위(400~900줄)를 먼저 정의" },
+    { step: "02. 난도별 모델 분배", desc: "설계(Opus) · 구현/포팅(Sonnet) · 반복 정리(Haiku)로 나누어 토큰 비용 최적화" },
+    { step: "03. 자동 · 수동 검수", desc: "컴파일·LSP·ui_lint·씬/프리팹 참조 확인 + 에디터 vs 실행 화면 직접 대조" },
+    { step: "04. TODO 판단 & 규칙화", desc: "의심 버그는 임의 수정 금지(TODO 마킹), 발생한 실수는 재발 방지 규칙에 영구 기록" },
+    { step: "05. 사람 최종 커밋", desc: "변경 diff와 실행 결과를 최종 확인한 뒤 사람이 직접 커밋·푸시" },
+  ];
+
+  return (
+    <div className="space-y-12">
+      <section>
+        <p className="eyebrow">AI WORKFLOW · HARNESS · COST EFFICIENCY</p>
+        <h2 className="text-3xl sm:text-4xl font-extrabold mt-2">AI와 일하는 방식</h2>
+        <p className="mt-3 text-[15px] leading-relaxed muted max-w-3xl">
+          AI에게 작업을 통째로 맡기지 않고, <b>행동 범위 제한(하네스) → 난도별 모델 분배(비용 효율) → 사람 중심 검수·테스트 루프 → 사고 기반 규칙 축적</b>의 구조로 품질과 코드 소유권을 함께 관리합니다.
+        </p>
+      </section>
+
+      <section>
+        <h3 className="text-xl font-extrabold mb-4">1. 5단계 검수 · 테스트 루프</h3>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {LOOP.map((item, i) => (
+            <div key={i} className="panel p-4">
+              <p className="text-[12px] font-extrabold accent">{item.step}</p>
+              <p className="text-[13px] leading-relaxed muted mt-2">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h3 className="text-xl font-extrabold mb-4">2. 사고에서 만든 재발 방지 규칙 (하네스)</h3>
+        <div className="grid gap-4 md:grid-cols-2">
+          {RULES.map((r, i) => (
+            <div key={i} className="panel p-5">
+              <p className="text-[13px] font-bold muted">사고 · 문제</p>
+              <p className="font-extrabold ink mt-0.5">{r.incident}</p>
+              <p className="text-[13px] font-bold accent mt-3">정립한 규칙 · 결과</p>
+              <p className="text-[13.5px] leading-relaxed mt-0.5">{r.rule}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h3 className="text-xl font-extrabold mb-4">3. 모델 난도별 분배 & 다중 도구 전략 (토큰 비용 효율)</h3>
+        <div className="panel overflow-x-auto">
+          <table className="w-full text-left border-collapse text-[13.5px]">
+            <thead>
+              <tr className="border-b line" style={{ background: "var(--surface)" }}>
+                <th className="py-3 px-4 font-extrabold ink">모델 · 도구</th>
+                <th className="py-3 px-4 font-extrabold ink">배정 업무</th>
+                <th className="py-3 px-4 font-extrabold ink">선택 근거 (비용·품질)</th>
+                <th className="py-3 px-4 font-extrabold ink">적용 사례</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MODELS.map((m, i) => (
+                <tr key={i} className="border-b line last:border-b-0">
+                  <td className="py-3 px-4 font-bold ink whitespace-nowrap">{m.tier}</td>
+                  <td className="py-3 px-4">{m.scope}</td>
+                  <td className="py-3 px-4 muted">{m.reason}</td>
+                  <td className="py-3 px-4 accent font-semibold">{m.case}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h3 className="text-xl font-extrabold mb-4">4. 프로젝트별 역할 분담 (내가 주도한 것 vs AI 위임)</h3>
+        <div className="panel overflow-x-auto">
+          <table className="w-full text-left border-collapse text-[13.5px]">
+            <thead>
+              <tr className="border-b line" style={{ background: "var(--surface)" }}>
+                <th className="py-3 px-4 font-extrabold ink whitespace-nowrap">프로젝트</th>
+                <th className="py-3 px-4 font-extrabold ink">직접 주도한 영역</th>
+                <th className="py-3 px-4 font-extrabold ink">AI에 위임한 영역</th>
+                <th className="py-3 px-4 font-extrabold ink">검수 · 통제 방식</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROLES.map((r, i) => (
+                <tr key={i} className="border-b line last:border-b-0 align-top">
+                  <td className="py-3 px-4 font-bold ink whitespace-nowrap">{r.proj}</td>
+                  <td className="py-3 px-4">{r.me}</td>
+                  <td className="py-3 px-4 muted">{r.ai}</td>
+                  <td className="py-3 px-4">{r.check}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 // ── 페이지 ──
 function App() {
   const [data, setData] = useState(null);
@@ -960,7 +1182,7 @@ function App() {
           else if (h.startsWith("v-") && idx >= 0) { setTab("links"); setVideoId(id); }
           else if (h.startsWith("s-") && idx >= 0) { setTab("links"); setVideoId(videoKey(id, "shorts")); }
           else if (h === "stack") { setTab("projects"); setActive(0); requestAnimationFrame(() => scrollRef.current?.children[0]?.scrollIntoView()); }
-          else if (["links", "projects"].includes(h)) setTab(h);
+          else if (["summary", "ai", "links", "projects"].includes(h)) setTab(h);
         };
         history.replaceState(null, "", location.pathname + location.search);
         window.addEventListener("hashchange", fromHash);
@@ -991,6 +1213,8 @@ function App() {
   const profile = pf.profile || {};
   const TABS = [
     { id: "projects", label: S["page.nav-projects"] },
+    { id: "summary", label: "한눈에 보기" },
+    { id: "ai", label: "AI 협업 방식" },
     { id: "links", label: S["name.video"] },
   ];
   // 프로필 칸 버튼: GitHub + profile.md의 기타 링크(유튜브 재생목록 포함)
@@ -1025,6 +1249,7 @@ function App() {
             <button key={t.id} role="tab" aria-selected={tab === t.id} className="tab" onClick={() => { setTab(t.id); window.scrollTo(0, 0); }}>{t.label}</button>
           ))}
         </nav>
+        <a href="../김승구-포트폴리오-요약본.pdf" target="_blank" rel="noopener" className="ghost !py-1.5 !px-3 !text-[12.5px]" title="면접관 인쇄용 A4 4페이지 핵심 요약 PDF">요약본 PDF</a>
         <button type="button" className="ghost !py-1.5 !px-3 !text-[12.5px]" onClick={handlePrintPdf} title="포트폴리오 페이지를 PDF로 저장 (Chrome/Edge에서 'PDF로 저장' 선택)">PDF로 저장</button>
         <button type="button" className="icon-btn" data-mode-toggle aria-label="라이트·다크 바꾸기"></button>
       </header>
@@ -1039,6 +1264,19 @@ function App() {
 
       {tab !== "projects" && (
         <main className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-[calc(var(--bar)+48px)] pb-20 min-h-screen">
+          {tab === "summary" && (
+            <SummaryPanel
+              profile={profile}
+              projects={projects}
+              onDetail={openDetail}
+              onGoProject={idx => {
+                setTab("projects");
+                setActive(idx);
+                requestAnimationFrame(() => scrollRef.current?.children[idx]?.scrollIntoView());
+              }}
+            />
+          )}
+          {tab === "ai" && <AIWorkflowPanel />}
           {tab === "links" && (
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] items-start">
               <div>

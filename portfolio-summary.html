@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>김승구 — 게임 개발자 포트폴리오 (인쇄용 핵심 요약본)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  @page { size: A4 portrait; margin: 12mm 13mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+    color: #1c2421;
+    background: #fff;
+    font-size: 9.2pt;
+    line-height: 1.48;
+    word-break: keep-all;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 184mm;
+    min-height: 270mm;
+    margin: 0 auto;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .page:last-child { page-break-after: auto; }
+  .hero {
+    background: #0b3d2e;
+    color: #fff;
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero h1 { font-size: 19pt; font-weight: 800; letter-spacing: -0.02em; }
+  .hero .role { display: inline-block; background: #2e6b57; padding: 2px 9px; border-radius: 999px; font-size: 8.5pt; font-weight: 700; margin-left: 8px; vertical-align: middle; }
+  .hero .headline { font-size: 10.5pt; font-weight: 700; color: #d8f3e8; margin-top: 4px; }
+  .hero .links { text-align: right; font-size: 8.2pt; line-height: 1.6; color: #e2eee9; }
+  .hero .links b { color: #fff; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .metric { background: #f3f7f5; border: 1px solid #d5e2dc; border-radius: 8px; padding: 8px 10px; }
+  .metric .n { font-size: 11.5pt; font-weight: 800; color: #0b3d2e; }
+  .metric .l { font-size: 7.8pt; color: #4a5752; margin-top: 2px; line-height: 1.35; }
+
+  h2 {
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #0b3d2e;
+    border-bottom: 2px solid #0b3d2e;
+    padding-bottom: 3px;
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  h2 span.sub { font-size: 8pt; font-weight: 600; color: #5b6963; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+  th, td { border: 1px solid #d6dfdb; padding: 5.5px 7px; vertical-align: top; text-align: left; }
+  th { background: #eef4f1; color: #0b3d2e; font-weight: 800; white-space: nowrap; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .skill-box { border: 1px solid #d6dfdb; border-radius: 7px; padding: 7px 9px; background: #fafcfb; }
+  .skill-box .st { font-weight: 800; color: #0b3d2e; font-size: 8.6pt; margin-bottom: 3px; }
+  .skill-box ul { padding-left: 14px; font-size: 7.9pt; color: #2e3834; }
+  .skill-box li { margin-bottom: 1.5px; }
+
+  .card {
+    border: 1px solid #cddad4;
+    border-radius: 9px;
+    padding: 10px 12px;
+    background: #fff;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    border-bottom: 1px solid #e1e8e5;
+    padding-bottom: 5px;
+    margin-bottom: 7px;
+  }
+  .card-title { font-size: 11.5pt; font-weight: 800; color: #0b3d2e; }
+  .card-meta { font-size: 7.9pt; color: #52605a; font-weight: 600; }
+  .card-body { display: grid; grid-template-columns: 52mm 1fr; gap: 10px; align-items: start; }
+  .card-body.compact { grid-template-columns: 44mm 1fr; }
+  .thumb {
+    width: 100%;
+    height: 31mm;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #d5e0db;
+    background: #f3f5f4;
+  }
+  .card-body.compact .thumb { height: 26mm; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .tag { background: #e8f1ed; color: #0b3d2e; font-size: 7.2pt; font-weight: 700; padding: 1.5px 6px; border-radius: 4px; }
+  .bullets { padding-left: 14px; font-size: 8.3pt; }
+  .bullets li { margin-bottom: 3px; }
+  .bullets b { color: #0b3d2e; }
+
+  .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .loop-step { background: #f3f7f5; border: 1px solid #cfe0d8; border-radius: 7px; padding: 7px; }
+  .loop-step .k { font-size: 8pt; font-weight: 800; color: #0b3d2e; }
+  .loop-step .d { font-size: 7.5pt; color: #36433e; margin-top: 3px; line-height: 1.38; }
+
+  .rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .rule-box { border: 1px solid #d6dfdb; border-left: 3px solid #2e6b57; border-radius: 6px; padding: 7px 9px; background: #fbfdfc; font-size: 8pt; }
+  .rule-box .inc { font-weight: 800; color: #1f2b27; }
+  .rule-box .fix { color: #0b3d2e; margin-top: 2px; }
+
+  .footer-note {
+    margin-top: auto;
+    border-top: 1px solid #dce4e0;
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.6pt;
+    color: #5f6d67;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page">
+  <div class="hero">
+    <div>
+      <h1>김승구 <span class="role">게임 개발자 · MSW(Lua) &amp; Unity</span></h1>
+      <div class="headline">“직접 만들어 증명하고, 피드백과 학습으로 끝까지 완성하는 개발자”</div>
+    </div>
+    <div class="links">
+      <div><b>이메일</b> tmdrn9810@gmail.com · <b>연락처</b> 010-2356-6313</div>
+      <div><b>웹 포트폴리오</b> https://tmdrn17.github.io/portfolio/</div>
+      <div><b>GitHub</b> https://github.com/tmdrn17</div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="n">Unity → MSW</div><div class="l">호떡 서바이버 mLua 포팅 및 외부 피드백 기반 v2~v4 고도화</div></div>
+    <div class="metric"><div class="n">72개 · 47개</div><div class="l">잘자요 스크립트·씬/프리팹 무충돌 리팩터링 (코드량 -16%)</div></div>
+    <div class="metric"><div class="n">오류 · 충돌 0건</div><div class="l">리팩터링 컴파일·머지 충돌 0건 · MSW Maker 빌드/LSP 0건</div></div>
+    <div class="metric"><div class="n">5개 프로젝트 완주</div><div class="l">팀장 1 · 학원 팀원 2 · 개인 2 (기획·구현·포팅·검수)</div></div>
+  </div>
+
+  <h2>1. 전체 프로젝트 한눈에 보기 <span class="sub">상세 기술문서 · 코드 · 영상은 웹 포트폴리오에서 바로 확인 가능</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">프로젝트</th>
+        <th style="width:17%">환경 · 형태</th>
+        <th style="width:27%">담당 역할</th>
+        <th style="width:38%">핵심 구현 및 주요 성과</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>호떡 서바이버</b><br/>2026.06~07 → 12</td>
+        <td>Unity 6 (C#) →<br/><b>MSW (mLua)</b><br/>개인</td>
+        <td>기획·구현 전체(Unity) + MSW 포팅·고도화·품질 검수 주도</td>
+        <td>공간 분할 격자·원형 충돌·추상 클래스 무기(v1) → <b>MSW 포팅 및 외부 피드백 v2~v4</b>(액티브 8·패시브 8·합성 5·적 150마리·9×9 장애물 청크·Separation, Maker 오류 0건)</td>
+      </tr>
+      <tr>
+        <td><b>잘자요 (v1 → v2)</b><br/>2022.10~23.10 → 26.11</td>
+        <td>Unity 2020.3, C#<br/>Claude Code<br/>4인 팀장 → 개인</td>
+        <td>팀장(일정·분배), 카메라·세이브·보스·퍼즐·UI + 전체 v2 리팩터링</td>
+        <td>템플릿 메서드 보스·JSON 세이브 + <b>기준 문서(style.md)·7개 묶음·모델 난도별 분배</b>로 스크립트 72개(80파일, -16%)·씬/프리팹 47개 무충돌 리팩터링</td>
+      </tr>
+      <tr>
+        <td><b>ODDITY</b><br/>2026.10~11</td>
+        <td>Unity 6, C#<br/>Git · Fork<br/>4인 팀원</td>
+        <td>이동·구르기·피격 애니메이터, 3인칭 카메라, TSV 미션, 에디터 툴</td>
+        <td>AnimationCurve 진행도 구르기, Blend Tree 피격·넉다운, missions.tsv 데이터 테이블, 씬·프리팹 Git 충돌 머지 및 AI 커밋·푸시 금지 규칙 정립</td>
+      </tr>
+      <tr>
+        <td><b>We Got One</b><br/>2026.08~09</td>
+        <td>Unity 6, C#<br/>UniTask·DOTween<br/>4인 팀원</td>
+        <td>특수 물고기 4종 기획·구현, 다리 건설·인벤토리 연출</td>
+        <td>기존 물고기 FSM 확장(래그돌 납치·감전 등 4종), UniTask 비동기 상태 해제, DOTween 피드백 연출, 기능별 브랜치 협업</td>
+      </tr>
+      <tr>
+        <td><b>애니멀 런</b><br/>2023.10 → 26.09</td>
+        <td>Unity 2023.1, C#<br/>CsvHelper(TSV)<br/>개인</td>
+        <td>기획·밸런스·개발 전체 및 구조 리팩터링</td>
+        <td>목표 플레이 시간 기반 절차적 청크 생성, delegate 전략 패턴 수식 문, 선분-점 총알 판정, 동물 18종·무기 7종 TSV 관리, 오브젝트 풀링</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. 핵심 기술 스택 및 실전 근거 <span class="sub">모든 항목은 위 5개 프로젝트 구현 경험에 기반</span></h2>
+  <div class="skills-grid">
+    <div class="skill-box">
+      <div class="st">Unity · C#</div>
+      <ul>
+        <li>AnimationCurve 구르기 · Blend Tree 피격/넉다운(ODDITY)</li>
+        <li>UniTask 비동기 제어 · DOTween 연출(We Got One)</li>
+        <li>공간 분할 격자·제곱 거리 충돌·추상 클래스·HashSet(호떡)</li>
+        <li>delegate 전략 패턴 · TSV 데이터 테이블 · 오브젝트 풀링(애니멀 런)</li>
+      </ul>
+    </div>
+    <div class="skill-box">
+      <div class="st">MSW · mLua · Lua (포팅 및 비교 학습 중)</div>
+      <ul>
+        <li>Unity(C#) → MSW(mLua) 포팅 및 외부 피드백 v2~v4 고도화</li>
+        <li>Unity(MonoBehaviour) ↔ MSW(@Logic·Lua 테이블·클라이언트 실행 공간) 11개 영역 비교 문서 작성</li>
+        <li>Gemini·NotebookLM으로 순수 Lua·mLua·서버-클라이언트 구조 학습 중</li>
+      </ul>
+    </div>
+    <div class="skill-box">
+      <div class="st">협업 · Git · Fork</div>
+      <ul>
+        <li>학교 팀장(잘자요) 시절 충돌 실패를 계기로 Git/Fork 브랜치 워크플로우 체득</li>
+        <li>We Got One · ODDITY에서 기능/버그 브랜치 분리 및 메인 씬·프리팹·폰트 에셋 충돌 직접 머지 해결</li>
+      </ul>
+    </div>
+    <div class="skill-box">
+      <div class="st">AI 협업 · Claude Code · Gemini · NotebookLM</div>
+      <ul>
+        <li>기준 문서(style.md)·동결 API·세션 범위 제한(하네스)으로 AI 통제</li>
+        <li>Opus/Sonnet/Haiku 난도별 모델 분배로 토큰 비용 효율화</li>
+        <li>워터마크·UI 비율·오버라이드 유실 등 직접 검수 및 재발 방지 규칙 축적</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>김승구 포트폴리오 핵심 요약본 (인쇄용 A4 4p)</span>
+    <span>1 / 4</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page">
+  <h2>3. 대표 프로젝트 요약 (1/2) <span class="sub">MSW 포팅·고도화 &amp; AI 협업 대규모 리팩터링</span></h2>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">01. 호떡 서바이버 — Unity 6 원형 → MSW(mLua) 포팅·v2~v4 고도화</div>
+      <div class="card-meta">개인 · 2026.06~07 → 2026.12 · 2D 탑다운 서바이버</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <img class="thumb" src="src/03-hotteok-survivor/images/hotteok_survivor_title.png" alt="호떡 서바이버" />
+        <div class="tags">
+          <span class="tag">Unity 6</span><span class="tag">MSW·mLua</span><span class="tag">공간 분할 격자</span>
+          <span class="tag">Separation</span><span class="tag">HashSet</span><span class="tag">피드백 고도화</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><b>개요 · 역할:</b> Unity 물리 엔진 없이 거리 기반 충돌을 직접 설계한 2D 서바이버 원형(v1)을 개인 완성한 뒤, <b>MapleStory Worlds(mLua)</b>로 포팅하고 외부 피드백 기반 v2~v4 고도화 및 품질 검수를 주도.</li>
+        <li><b>Unity 핵심 구현(v1):</b> <code>Vector2Int</code> 격자 키로 주변 9칸만 제곱 거리 비교, <code>Hotteok</code> 추상 클래스로 공통 판정 통합, 관통 다단히트 방지에 <code>HashSet&lt;Enemy&gt;</code>(해시 테이블 평균 O(1)) 적용, 타일 9장 무한맵.</li>
+        <li><b>외부 피드백 반영(MSW v2~v4):</b> "아이템·몬스터 부족"·"가판대 장애물" 피드백과 컨셉 기획서를 기준으로 <b>판 길이 100초→15분, 동시 적 10→150마리, 무기 3→액티브 8+패시브 8+합성 스킬 5종, 9×9 고정 시드 장애물 청크(가판대·파괴 가능 상자)</b>로 확장.</li>
+        <li><b>적 밀집·품질 검수 해결:</b> 공간 해시 격자 기반 <b>Separation(적 분리)</b>으로 겹침 해소. AI 생성 리소스의 워터마크·초록 소품 투명화·UI 비율 왜곡·예약 영역 겹침(<code>ui_lint</code> L012 경고 0건)을 직접 검수해 수정. Maker 빌드·LSP 오류 0건 및 합성 5종 발동 검증.</li>
+        <li><b>비교 학습:</b> Unity(C# 28파일) ↔ MSW(mLua) 차이를 11개 영역 문서로 정리해 순수 Lua·mLua를 학습 중이며, 단일 Logic을 7개 모듈(Events/Core/Systems/Player/Progression/UI/Weapons)로 분리하는 리팩터링 설계 진행 중.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">02. 잘자요 (v1 → v2) — 팀장 협업 및 AI 기준·모델 분배 리팩터링</div>
+      <div class="card-meta">4인 팀장(3개월) → 개인 v2 리팩터링(2026.11) · 3D 퍼즐 어드벤처</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <img class="thumb" src="src/04-jaljayo/images/jaljayo_title.png" alt="잘자요" />
+        <div class="tags">
+          <span class="tag">Unity 2020.3</span><span class="tag">템플릿 메서드</span><span class="tag">JSON 세이브</span>
+          <span class="tag">style.md 하네스</span><span class="tag">Opus·Sonnet·Haiku</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><b>개요 · 역할:</b> 스테이지별 기믹이 다른 3D 퍼즐 어드벤처(교내 전시 출품·졸업 과제 통과). 팀장으로 일정 조율·역할 분배 및 카메라·세이브·보스·1~2층 기믹·UI 구현. 2026년 팀원 코드 포함 전체를 v2로 리팩터링.</li>
+        <li><b>구조 개선(v1 → v2):</b> 보스 패턴을 <code>BossAttack</code> 템플릿 메서드 자식 3개로 분리해 결합도 해소. JSON 세이브 경로를 <code>Application.persistentDataPath</code>로 옮기고 <code>try/catch</code> 및 실패 시 롤백 안전장치 추가.</li>
+        <li><b>AI 협업 프로세스 설계:</b> 코딩 기준 문서(<code>style.md</code>)로 허용·금지 범위를 제한하고, 파일이 겹치지 않는 <b>7개 묶음</b>으로 분할. 설계 판단은 Opus, 일반 정리는 Sonnet, 단순 반복은 Haiku에 분배해 토큰 효율을 확보.</li>
+        <li><b>정량 성과 · 검수:</b> 원본 <b>스크립트 72개(신규 포함 C# 80파일, 코드량 4,462→3,741줄 -16%) · 씬/프리팹 47개</b>를 충돌·컴파일 에러 0건으로 마무리. 의심 버그 <b>11곳</b>은 AI가 임의 수정하지 않고 TODO로 남겨 사람이 직접 판단.</li>
+        <li><b>실패 → 규칙화:</b> 필드명 변경 시 프리팹 오버라이드 유실 사고 → <code>SKILL.md</code>에 YAML 오버라이드 동시 점검 규칙 추가. 에디터 조정값 <code>const</code>화 사고 → <code>style.md</code> 예외 조항 추가로 재발 차단.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>상세 코드 · 다이어그램 · 시연 영상: https://tmdrn17.github.io/portfolio/</span>
+    <span>2 / 4</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page">
+  <h2>4. 주요 프로젝트 요약 (2/2) <span class="sub">전투 조작 · 협동 네트워크 · 절차적 레벨 &amp; 데이터 설계</span></h2>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">03. ODDITY — 3D 3인칭 보스 레이드 (보스 러시 · 소울라이크)</div>
+      <div class="card-meta">학원 4인 팀원 · 2026.10~11 (3주) · Unity 6, C#, Git · Fork</div>
+    </div>
+    <div class="card-body compact">
+      <div>
+        <img class="thumb" src="src/01-ODDITY/images/oddity_title.png" alt="ODDITY" />
+        <div class="tags">
+          <span class="tag">AnimationCurve</span><span class="tag">Blend Tree</span><span class="tag">TSV 미션</span><span class="tag">Git 머지</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><b>역할:</b> 플레이어 이동·구르기·피격 애니메이터, 3인칭 카메라 전환, 미션 시스템, UI 입력 잠금, 에디터 툴.</li>
+        <li><b>핵심 구현:</b> 애니메이션 진행도에 <code>AnimationCurve</code>를 연결해 구르기 전후 미끄러짐 해소(<code>moveEndTime=0.7</code>). 피격 종류·방향별 <code>Blend Tree</code> 및 넉다운/기상 구성. <code>missions.tsv → MissionTable</code> 데이터 기반 미션.</li>
+        <li><b>트러블슈팅 · 협업 규칙:</b> BGM 교체 시 페이드아웃(0.5초) 간섭 수정, UI 오픈 시 이동 잠금 처리. 팀 메인 씬·프리팹·폰트 충돌을 직접 머지 해결하고, AI 무단 푸시 사고 이후 <b>'커밋·푸시는 사람 전용'</b> 규칙 정립.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">04. We Got One — 2D 물리 기반 협동 게임 (호스트 · 게스트)</div>
+      <div class="card-meta">학원 4인 팀원 · 2026.08~09 · Unity 6, C#, UniTask, DOTween</div>
+    </div>
+    <div class="card-body compact">
+      <div>
+        <img class="thumb" src="src/02-WeGotOne/images/we_got_one_title.png" alt="We Got One" />
+        <div class="tags">
+          <span class="tag">FSM 확장</span><span class="tag">래그돌 제어</span><span class="tag">UniTask</span><span class="tag">DOTween</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><b>역할:</b> 특수 물고기 4종(대왕오징어·전기뱀장어 등) 세부 기획·구현, 다리 건설 연출, 인벤토리 피드백 효과.</li>
+        <li><b>핵심 구현:</b> 팀원이 만든 기본 물고기 FSM 구조를 유지하며 특수 행동 4종을 확장. <code>UniTask + destroyCancellationToken</code>으로 씬 종료·파괴 시 안전한 비동기 감전 해제 처리. <code>DOTween</code>으로 다리 건설·인벤토리 바운스 연출.</li>
+        <li><b>협업:</b> 기능별·버그 수정 브랜치를 분리해 Git/Fork 워크플로우를 정착시키고, 기존 팀 코드 컨벤션에 맞춰 충돌을 최소화.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">05. 애니멀 런 — 3D 크라우드 러너 (하이퍼캐주얼)</div>
+      <div class="card-meta">개인 · 2023.10 원형 → 2026.09 리팩터링 · Unity 2023.1, C#, TSV</div>
+    </div>
+    <div class="card-body compact">
+      <div>
+        <img class="thumb" src="src/05-AnimalRun/images/animal_run_title.png" alt="애니멀 런" style="object-fit:contain; background:#eef4f1;" />
+        <div class="tags">
+          <span class="tag">절차적 레벨</span><span class="tag">전략 패턴</span><span class="tag">선분 충돌</span><span class="tag">ObjectPool</span><span class="tag">TSV</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><b>역할:</b> 기획·밸런스·개발 전체 + 2026년 구조 리팩터링(커밋 단위로 AI 작성 영역과 직접 작성 영역 분리 기록).</li>
+        <li><b>핵심 구현:</b> <code>목표 시간 × 기준 속도</code> 기반 절차적 청크 조합, <code>delegate</code> 생성기 전략 패턴으로 정답 역산 수식 문 생성, 빠른 총알 관통 방지를 위한 <b>선분-점 거리 판정</b>, 동물 18종·무기 7종 TSV 데이터 관리.</li>
+        <li><b>트러블슈팅:</b> 러너 풀링 재사용 시 회색·무적·무기 비활성화 버그를 <code>OnEnable</code> 상태/머티리얼/무기 초기화로 해결. Synty 셰이더 피격 발광(Emission) 처리.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>상세 코드 · 다이어그램 · 시연 영상: https://tmdrn17.github.io/portfolio/</span>
+    <span>3 / 4</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page">
+  <h2>5. AI 협업 워크플로우 · 하네스 · 비용 효율 <span class="sub">통제 · 검수 · 토큰 최적화 프로세스</span></h2>
+
+  <div class="loop">
+    <div class="loop-step"><div class="k">01. 기준 · 경계</div><div class="d">style.md(허용/금지)와 동결 API·세션 범위(400~900줄)를 사람이 선설계</div></div>
+    <div class="loop-step"><div class="k">02. 모델 분배</div><div class="d">설계(Opus)·구현(Sonnet)·반복(Haiku)으로 나눠 토큰 비용 최적화</div></div>
+    <div class="loop-step"><div class="k">03. 다중 검수</div><div class="d">컴파일·LSP·ui_lint·프리팹 참조 + 에디터 vs 실행 화면 직접 대조</div></div>
+    <div class="loop-step"><div class="k">04. 규칙 축적</div><div class="d">의심 버그는 TODO 마킹 후 직접 판단, 실수는 스킬 규칙에 영구 반영</div></div>
+    <div class="loop-step"><div class="k">05. 사람 커밋</div><div class="d">최종 diff와 실행 결과를 확인한 뒤 사람이 직접 커밋·푸시</div></div>
+  </div>
+
+  <h2>5-1. 사고에서 만든 재발 방지 규칙 (하네스)</h2>
+  <div class="rules-grid">
+    <div class="rule-box">
+      <div class="inc">프리팹 오버라이드 유실 사고 (잘자요 v2)</div>
+      <div class="fix">→ 필드명 변경 시 씬·프리팹 YAML 오버라이드 키 동시 점검을 스킬 필수 규칙에 추가 (47개 에셋 유실 0건)</div>
+    </div>
+    <div class="rule-box">
+      <div class="inc">에디터 조정값까지 const로 고정한 사고 (잘자요 v2)</div>
+      <div class="fix">→ style.md에 '하지 말아야 할 일·예외([SerializeField] 보존)' 조항 추가해 과잉 수정 차단</div>
+    </div>
+    <div class="rule-box">
+      <div class="inc">AI가 팀 원격 브랜치에 무단 푸시한 사고 (ODDITY)</div>
+      <div class="fix">→ '커밋·푸시는 반드시 사람이 최종 검증 후 직접 수행' 규칙 정립으로 팀 브랜치 안정성 확보</div>
+    </div>
+    <div class="rule-box">
+      <div class="inc">AI 리소스 워터마크·크로마키·UI 비율 왜곡 (호떡 MSW)</div>
+      <div class="fix">→ 워터마크 선마킹 → 테두리 flood-fill 키잉 → 공통 배율 축소 &amp; ui_lint L012 경고 0건 검수</div>
+    </div>
+  </div>
+
+  <h2>5-2. 모델 난도별 분배 &amp; 다중 도구 활용 (토큰 비용 절감 근거)</h2>
+  <table>
+    <thead>
+      <tr><th style="width:23%">모델 · 도구</th><th style="width:26%">배정 업무</th><th style="width:31%">선택 근거 (비용 · 품질)</th><th style="width:20%">적용 사례</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Claude Opus</b></td><td>구조 설계 · 결합도 해소</td><td>복잡한 아키텍처 판단에만 고비용 모델 집중</td><td>잘자요 v2 2차 구조</td></tr>
+      <tr><td><b>Claude Sonnet</b></td><td>일반 리팩터링 · 기능 포팅</td><td>구현 품질과 토큰 비용의 균형 확보</td><td>호떡 MSW 포팅·잘자요 1차</td></tr>
+      <tr><td><b>Claude Haiku</b></td><td>상수·스타일 일괄 정리</td><td>정형 반복 작업에 경량 모델 투입해 비용 절감</td><td>잘자요 72개 스타일 정리</td></tr>
+      <tr><td><b>Gemini · NotebookLM</b></td><td>개념 비교 · CS · 문서 압축</td><td>전체 코드 탐색 대신 비교 문서로 컨텍스트 절약</td><td>Unity↔MSW·Lua/mLua 학습</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5-3. 프로젝트별 역할 분담 (내가 주도한 것 vs AI 위임)</h2>
+  <table>
+    <thead>
+      <tr><th style="width:17%">프로젝트</th><th style="width:33%">직접 주도한 영역</th><th style="width:24%">AI에 위임한 영역</th><th style="width:26%">검수 · 통제 방식</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>호떡 서바이버</b></td>
+        <td>Unity 원형 전체 구현, 외부 피드백 정리, 워터마크·UI 직접 검수, Unity↔MSW 비교 학습</td>
+        <td>mLua 포팅 보조, v2~v4 반복 리소스·코드 확장</td>
+        <td>원본 영상·기획서 대조, Maker 빌드·LSP 오류 0건, 합성 5종 발동 확인</td>
+      </tr>
+      <tr>
+        <td><b>잘자요 v2</b></td>
+        <td>style.md 설계, 7개 묶음·모델 분배, 버그 TODO 11건 판단, Unity 검증</td>
+        <td>기준 문서 기반 72개 스크립트·47개 씬/프리팹 반복 정리</td>
+        <td>동결/약속 API 경계 분리, 충돌·컴파일 에러 0건 검증</td>
+      </tr>
+      <tr>
+        <td><b>ODDITY</b></td>
+        <td>구르기 커브·Blend Tree·카메라·미션 설계, Git 충돌 직접 머지</td>
+        <td>미션 UI·로비 배치 에디터 툴, BGM 버그 원인 분석</td>
+        <td>디버깅 속도 그래프 확인, 커밋·푸시 사람 전용 규칙</td>
+      </tr>
+      <tr>
+        <td><b>애니멀 런</b></td>
+        <td>기획·밸런스·전략 패턴·풀링·선분 충돌 핵심 로직</td>
+        <td>프리팹 파이프라인, 맵 청크·적 대량 제작 보조</td>
+        <td>커밋 단위로 AI 작성 영역과 직접 작성 영역 분리 기록</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <span>전체 기술문서 · 시연 영상 · 소스코드: https://tmdrn17.github.io/portfolio/ · https://github.com/tmdrn17</span>
+    <span>4 / 4</span>
+  </div>
+</section>
+
+</body>
+</html>
