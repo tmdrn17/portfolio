@@ -939,7 +939,7 @@ function ContactRemote({ profile }) {
 // ── 한눈에 보기 (면접관 1분 스캔 요약) ──
 function SummaryPanel({ profile, projects, onDetail, onGoProject }) {
   const METRICS = [
-    { num: "Unity → MSW", label: "호떡 서바이버 mLua 포팅 · 외부 피드백 v2~v4 고도화" },
+    { num: "Unity → MSW", label: "호떡 서바이버 포팅 · 피드백 반영 및 버전 업데이트 → 27개 모듈 리팩터링" },
     { num: "72개 / 47개", label: "잘자요 스크립트·씬/프리팹 무충돌 리팩터링 (코드 -16%)" },
     { num: "0건", label: "리팩터링 컴파일·병합 충돌 · MSW Maker 빌드/LSP 오류" },
     { num: "5개 완주", label: "팀장 1 · 학원 팀원 2 · 개인 2 (기획·구현·포팅·검수)" },
@@ -1051,10 +1051,10 @@ function AIWorkflowPanel() {
     { tier: "상위 모델 · Claude Opus", scope: "구조 설계 · 결합도 해소 · 아키텍처 판단", reason: "복잡한 의존성 분석에만 고비용 모델 집중 투입", case: "잘자요 v2 2차 구조 개선" },
     { tier: "중간 모델 · Claude Sonnet", scope: "일반 리팩터링 · 기능 포팅 · 모듈 분리", reason: "구현 품질과 토큰 비용의 균형 확보", case: "호떡 서바이버 MSW 포팅, 잘자요 1차" },
     { tier: "경량 모델 · Claude Haiku", scope: "상수 정리 · 스타일 치환 · 단순 반복 작업", reason: "정형 반복 작업에 저비용 모델 분배로 토큰 절감", case: "잘자요 72개 스크립트 스타일·상수 정리" },
-    { tier: "에이전트 워크플로우 · Antigravity", scope: "MSW 포팅 검수 · 멀티스텝 문서화 · 포트폴리오 자동화", reason: "스킬·규칙·검증 루프를 결합해 반복 작업과 품질 검수를 체계화", case: "호떡 서바이버 MSW 고도화 · 포트폴리오 개편" },
+    { tier: "에이전트 워크플로우 · Antigravity", scope: "MSW 27개 모듈 리팩터링 · 설계 판단 · GC/프레임 최적화(P1~P9) · DataSet 연동", reason: "스킬·규칙·검증 루프를 결합해 대규모 모듈 분리·최적화·품질 검수를 체계화", case: "호떡 서바이버 MSW 버전 업데이트 · 포트폴리오 개편" },
   ];
   const ROLES = [
-    { proj: "호떡 서바이버 (MSW)", me: "Unity 원형 전체 구현, 외부 피드백 정리, 워터마크·UI 비율 직접 검수, Unity↔MSW 비교 학습", ai: "mLua 포팅 보조, v2~v4 반복 리소스·코드 확장", check: "원본 영상·기획서 대조, Maker 빌드·LSP 오류 0건, 합성 5종 발동 검증" },
+    { proj: "호떡 서바이버 (MSW)", me: "Unity 원형 전체 구현, 피드백 정리, 워터마크·UI 비율 직접 검수, 아키텍처 방향 결정", ai: "MSW 포팅, 피드백 반영 및 버전 업데이트, 27개 모듈 분리(@Logic·@Component 상속·@Event 5종)·GC/프레임 최적화(P1~P9)·EnemyStats DataSet 연동", check: "원본 영상·기획서 대조, Maker 빌드·합성 5종 검증, ui_lint 경고 0건 확인" },
     { proj: "잘자요 v2", me: "style.md 기준 설계, 7개 묶음·모델 분배, 버그 TODO 11건 직접 판단, Unity 검증", ai: "기준 문서에 따른 72개 스크립트(80파일)·47개 씬/프리팹 반복 정리", check: "동결/약속 API 경계 분리, 충돌·컴파일 에러 0건 확인" },
     { proj: "ODDITY", me: "구르기 커브·Blend Tree·카메라·미션 설계, Git 씬/프리팹 충돌 머지", ai: "미션 UI·로비 배치 에디터 툴 초안, BGM 버그 원인 분석", check: "디버깅 속도 그래프 확인, 커밋·푸시 사람 전용 규칙 적용" },
     { proj: "애니멀 런", me: "기획·밸런스·전략 패턴·풀링·선분 충돌 핵심 로직 구현", ai: "프리팹 파이프라인, 맵 테마 청크·적 대량 제작 보조", check: "커밋 단위로 AI 작성 영역과 직접 작성 영역 분리 기록" },

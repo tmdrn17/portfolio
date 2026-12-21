@@ -71,11 +71,11 @@
       "name": "학습 중 · MSW (학습 중) · Lua (학습 중)",
       "evidence": [
         {
-          "text": "호떡 서바이버를 Unity(C#)에서 MSW(Lua)로 포팅하고 외부 피드백 기반 v2~v4(액티브 8종·패시브 8종·합성 5종·동시 적 150마리·9×9 장애물 청크)로 고도화",
+          "text": "호떡 서바이버를 Unity(C#)에서 MSW(Lua)로 포팅해 피드백 반영 및 버전 업데이트(액티브 8·패시브 8·합성 5·적 150마리·9×9 장애물 청크·Separation) 진행",
           "project": "03-hotteok-survivor"
         },
         {
-          "text": "Unity(C# MonoBehaviour) ↔ MSW(단일 Logic·Lua 테이블·클라이언트 실행 공간) 11개 영역 비교 문서 작성 및 순수 Lua·MSW 구조 학습 중",
+          "text": "Unity(C# MonoBehaviour) ↔ MSW(Logic·Component·Event·클라이언트 실행 공간) 11개 영역 비교 문서 작성 및 순수 Lua·MSW 구조 학습 중",
           "project": "03-hotteok-survivor"
         }
       ]
@@ -101,7 +101,11 @@
           "project": "04-jaljayo"
         },
         {
-          "text": "Claude Code·Antigravity 협업으로 MSW 포팅·고도화 및 워터마크 제거·UI 비율 복원·예약 영역 회피(ui_lint 경고 0건) 직접 검수, 전역 재발 방지 규칙 축적",
+          "text": "호떡 서바이버 MSW 2,738줄 단일 로직을 27개 모듈(@Logic 6·@Event 5·무기 @Component 상속 8)로 리팩터링하고 설계 판단·GC/프레임 최적화(P1~P9)·EnemyStats DataSet 연동 수행",
+          "project": "03-hotteok-survivor"
+        },
+        {
+          "text": "MSW 포팅 · 피드백 반영 및 버전 업데이트 과정에서 워터마크 제거·UI 비율 복원·예약 영역 회피(ui_lint 경고 0건) 직접 검수 및 전역 재발 방지 규칙 축적",
           "project": "03-hotteok-survivor"
         },
         {
