@@ -3,7 +3,7 @@
   "id": "03-hotteok-survivor",
   "doc": "기술문서.md",
   "title": "호떡 서바이버",
-  "tagline": "Unity 6 원형 구현부터 MSW 포팅 · 피드백 반영 및 버전 업데이트 · 27개 모듈 리팩터링(v5)까지 완주한 2D 탑다운 서바이버",
+  "tagline": "Unity 6 원형 구현부터 MSW 포팅 · 피드백 반영 및 버전 업데이트까지 완주한 2D 탑다운 서바이버",
   "cover": "images/msw_cover.png",
   "team": {
     "type": "solo",

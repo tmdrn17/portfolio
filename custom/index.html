@@ -653,10 +653,13 @@ function ProfileScene({ profile, ownLinks, skills, projects, S, active }) {
           {profile.headline && <p className="ink mt-5 text-lg sm:text-xl font-bold max-w-2xl leading-snug">{profile.headline}</p>}
           {/* 자기소개: profile.md 글 그대로(고쳐 쓰지 않음). 첫 줄은 굵게, 나머지 줄은 문단으로 */}
           {profile.intro && (() => {
-            const [first, ...rest] = profile.intro.split(/\n+/).filter(l => l.trim());
+            const lines = profile.intro.split(/\n+/).map(l => l.trim()).filter(Boolean);
+            const isDup = profile.headline && lines[0] === profile.headline.trim();
+            const first = isDup ? null : lines[0];
+            const rest = isDup ? lines.slice(1) : lines.slice(1);
             return (
-              <div className="me-intro mt-5 max-w-2xl">
-                <p className="ink text-lg sm:text-xl font-bold leading-snug">{first}</p>
+              <div className="me-intro mt-3 max-w-2xl">
+                {first && <p className="ink text-lg sm:text-xl font-bold leading-snug">{first}</p>}
                 {rest.map(l => <p key={l} className="mt-2 text-[15px] leading-relaxed">{l}</p>)}
               </div>
             );
@@ -964,7 +967,7 @@ function ContactRemote({ profile }) {
 // ── 한눈에 보기 (면접관 1분 스캔 요약) ──
 function SummaryPanel({ profile, projects, onDetail, onGoProject }) {
   const METRICS = [
-    { num: "Unity → MSW", label: "호떡 서바이버 포팅 · 피드백 반영 및 버전 업데이트 → 27개 모듈 리팩터링" },
+    { num: "Unity → MSW", label: "호떡 서바이버 포팅 · 피드백 반영 및 버전 업데이트" },
     { num: "72개 / 47개", label: "잘자요 스크립트·씬/프리팹 무충돌 리팩터링 (코드 -16%)" },
     { num: "0건", label: "리팩터링 컴파일·병합 충돌 · MSW Maker 빌드/LSP 오류" },
     { num: "5개 완주", label: "팀장 1 · 학원 팀원 2 · 개인 2 (기획·구현·포팅·검수)" },
