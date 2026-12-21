@@ -32,10 +32,10 @@
 <!-- 2026-11-24 Unity·C#은 묶음 이름만 남김. 예전 키워드: Unity · Animator · Blend Tree · AnimationCurve · UniTask · DOTween · ObjectPool · 충돌 직접 구현 / C# · 전략 패턴 · 추상 클래스 · TSV 데이터 테이블 -->
 - Unity
 - C#
-- MSW · mLua · Lua
+- 학습 중 · MSW (학습 중) · Lua (학습 중)
 <!-- 2026-11-24 직접 생성 페이지(custom)는 '협업'·'AI 활용' 묶음 이름을 숨기고 키워드만 보임. 제출용 페이지(index.html)는 묶음 이름을 절 제목으로 씀 -->
 - 협업 · Git · Fork
-- AI 활용 · Claude Code · Gemini · NotebookLM
+- AI 활용 · Claude Code · Antigravity
 
 ## 페이지 설정
 

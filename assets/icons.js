@@ -20,6 +20,12 @@
     unity: `<g ${S}><path d="M12 2.2 20.6 7.1v4.4M20.6 15.1v1.8L13.6 21M10.4 21 3.4 16.9v-1.8M3.4 11.5V7.1L12 2.2"/><path d="M12 12V20.8M12 12 4.6 7.8M12 12l7.4-4.2"/></g>`,
     // Fork: 포크(동그란 배경은 뺌)
     fork: `<g ${S}><path d="M8.2 2.8v5.4a3.8 3.8 0 0 0 7.6 0V2.8M10.7 2.8v5.6M13.3 2.8v5.6"/><path d="M12 12v9.2" stroke-width="2.6"/></g>`,
+    // Antigravity: 위로 비상하는 곡선 A 아치
+    antigravity: `<g ${S} stroke-width="2.1"><path d="M4.5 19.5C6.8 11.5 9.2 4.5 12 4.5s5.2 7 7.5 15"/><path d="M8.4 14.5c2.2-1.4 5-1.4 7.2 0"/><circle cx="12" cy="8.8" r="1.2" fill="currentColor" stroke="none"/></g>`,
+    // MSW: 메이플 리프 심볼
+    msw: `<path ${S} d="M12 2.5 9.6 7.4 5.5 6.4 7.2 10.6 3.5 12.2 7.5 14.8 6.5 17.5 11.2 16.5V21.5h1.6v-5l4.7 1-1-2.7 4-2.6-3.7-1.6 1.7-4.2-4.1 1z"/>`,
+    // Lua: 달과 궤도 위성
+    lua: `<g ${S}><circle cx="11" cy="13" r="6.8"/><circle cx="13.8" cy="10.2" r="1.6" fill="currentColor" stroke="none"/><circle cx="19.2" cy="5.2" r="1.7" fill="currentColor" stroke="none"/></g>`,
   };
   function svg(name, cls = 'pf-ico') {
     const b = BODY[name];
@@ -27,8 +33,21 @@
   }
   // 기술 이름 → 아이콘 (Git은 첨부 아이콘이 없어 비워 둠)
   function forName(name) {
-    const n = String(name || '').trim().toLowerCase();
-    return { 'unity': 'unity', 'c#': 'csharp', 'fork': 'fork', 'claude code': 'claude', 'claude': 'claude', 'notebooklm': 'notebooklm', 'github': 'github', 'youtube': 'youtube' }[n] || '';
+    const n = String(name || '').trim().toLowerCase().replace(/\s*\(.*?\)\s*/g, '');
+    return {
+      'unity': 'unity',
+      'c#': 'csharp',
+      'fork': 'fork',
+      'claude code': 'claude',
+      'claude': 'claude',
+      'antigravity': 'antigravity',
+      '안티그래비티': 'antigravity',
+      'msw': 'msw',
+      'lua': 'lua',
+      'notebooklm': 'notebooklm',
+      'github': 'github',
+      'youtube': 'youtube',
+    }[n] || '';
   }
   function forUrl(url) {
     const u = String(url || '');

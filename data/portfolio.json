@@ -68,14 +68,14 @@
       ]
     },
     {
-      "name": "MSW · mLua · Lua",
+      "name": "학습 중 · MSW (학습 중) · Lua (학습 중)",
       "evidence": [
         {
-          "text": "호떡 서바이버를 Unity(C#)에서 MSW(mLua)로 포팅하고 외부 피드백 기반 v2~v4(액티브 8종·패시브 8종·합성 5종·동시 적 150마리·9×9 장애물 청크)로 고도화",
+          "text": "호떡 서바이버를 Unity(C#)에서 MSW(Lua)로 포팅하고 외부 피드백 기반 v2~v4(액티브 8종·패시브 8종·합성 5종·동시 적 150마리·9×9 장애물 청크)로 고도화",
           "project": "03-hotteok-survivor"
         },
         {
-          "text": "Unity(C# MonoBehaviour) ↔ MSW(mLua @Logic·Lua 테이블·클라이언트 실행 공간) 비교 문서 작성 및 Gemini·NotebookLM 기반 순수 Lua·mLua 체계적 학습 진행 중",
+          "text": "Unity(C# MonoBehaviour) ↔ MSW(단일 Logic·Lua 테이블·클라이언트 실행 공간) 11개 영역 비교 문서 작성 및 순수 Lua·MSW 구조 학습 중",
           "project": "03-hotteok-survivor"
         }
       ]
@@ -94,23 +94,19 @@
       ]
     },
     {
-      "name": "AI 활용 · Claude Code · Gemini · NotebookLM",
+      "name": "AI 활용 · Claude Code · Antigravity",
       "evidence": [
         {
           "text": "기준 문서(style.md)·7개 묶음·모델 난도별 분배(Opus/Sonnet/Haiku)로 스크립트 72개(C# 80파일, 코드량 -16%)·씬/프리팹 47개 무충돌 리팩터링(컴파일 에러 0건)",
           "project": "04-jaljayo"
         },
         {
-          "text": "MSW 포팅·고도화 과정에서 워터마크 제거·UI 비율 복원·예약 영역 회피(ui_lint 경고 0건) 직접 검수 및 전역 재발 방지 규칙 축적",
+          "text": "Claude Code·Antigravity 협업으로 MSW 포팅·고도화 및 워터마크 제거·UI 비율 복원·예약 영역 회피(ui_lint 경고 0건) 직접 검수, 전역 재발 방지 규칙 축적",
           "project": "03-hotteok-survivor"
         },
         {
           "text": "미션 UI 조립·로비 자동 배치 에디터 툴 제작 및 커밋 단위 AI/직접 작성 영역 분리 기록",
           "project": "01-ODDITY"
-        },
-        {
-          "text": "강의 자료·Unity↔MSW 비교 문서를 NotebookLM·Gemini로 구조화해 공간 분할·Lua/mLua·CS 기본기 학습",
-          "project": "03-hotteok-survivor"
         }
       ]
     }
