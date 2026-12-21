@@ -364,19 +364,36 @@ function videoSource(url) {
   return null;
 }
 
-// 프로젝트 영상 두 가지: 풀영상 = links.video, 쇼츠 = links.extra 중 라벨이 "쇼츠"(또는 Shorts 주소)인 것
-// (쇼츠는 기술 문서 링크 줄에 [쇼츠](주소)로 적으면 /portfolio-build가 extra로 옮김)
+// 프로젝트 영상 목록: 기본 [풀영상, 쇼츠] + links.extra의 추가 영상(예: MSW 시연 영상, MSW 쇼츠)
 const VIDEO_KINDS = [{ id: "full", label: "풀영상" }, { id: "shorts", label: "쇼츠" }];
-const isShortsLink = x => x && x.url && (/쇼츠|shorts/i.test(x.label || "") || /youtube\.com\/shorts\//i.test(x.url));
-const videoUrl = (p, kind) => kind === "shorts" ? ((p.links?.extra || []).find(isShortsLink)?.url || "") : (p.links?.video || "");
-// 선택 상태(videoId) = "<폴더>" 또는 "<폴더>|shorts"
-const videoSel = v => { if (!v) return { id: null, kind: "full" }; const [id, k] = v.split("|"); return { id, kind: k === "shorts" ? "shorts" : "full" }; };
-const videoKey = (id, kind) => kind === "shorts" ? id + "|shorts" : id;
+const isPrimaryShortsLink = x => x && x.url && (/^(쇼츠|shorts)$/i.test((x.label || "").trim()) || (/쇼츠|shorts/i.test(x.label || "") && !/msw/i.test(x.label || "")));
+const isAnyShorts = (label, url) => /쇼츠|shorts/i.test(label || "") || /youtube\.com\/shorts\//i.test(url || "");
+function projectVideos(p) {
+  const extras = p.links?.extra || [];
+  const primaryShorts = extras.find(isPrimaryShortsLink);
+  const list = [
+    { id: "full", label: "풀영상", sceneLabel: null, url: p.links?.video || "", shorts: false },
+    { id: "shorts", label: "쇼츠", sceneLabel: "쇼츠", url: primaryShorts?.url || "", shorts: true },
+  ];
+  extras.forEach((x, idx) => {
+    if (!x || !x.url || x === primaryShorts) return;
+    if (!videoSource(x.url)) return;
+    const lbl = x.label || `영상 ${idx + 1}`;
+    list.push({ id: "ex" + idx, label: lbl, sceneLabel: lbl, url: x.url, shorts: isAnyShorts(lbl, x.url) });
+  });
+  return list;
+}
+const findVideoItem = (p, kind) => projectVideos(p).find(v => v.id === kind) || projectVideos(p)[0];
+const videoUrl = (p, kind) => findVideoItem(p, kind)?.url || "";
+// 선택 상태(videoId) = "<폴더>" 또는 "<폴더>|<kind>"
+const videoSel = v => { if (!v) return { id: null, kind: "full" }; const [id, k] = v.split("|"); return { id, kind: k || "full" }; };
+const videoKey = (id, kind) => kind && kind !== "full" ? id + "|" + kind : id;
 
 // 영상 틀: 쇼츠는 세로, 풀영상은 16:9
 function VideoFrame({ p, kind, className = "", autoplay = false }) {
-  const url = videoUrl(p, kind), v = videoSource(url), shorts = kind === "shorts";
-  const label = VIDEO_KINDS.find(k => k.id === kind).label;
+  const item = findVideoItem(p, kind);
+  const url = item?.url || "", v = videoSource(url), shorts = !!item?.shorts;
+  const label = item?.label || "영상";
   const frame = shorts
     ? { className: "mx-auto block rounded-[var(--radius)] bg-black " + className, style: { height: "min(78vh, 720px)", aspectRatio: "9 / 16", maxWidth: "100%" } }
     : { className: "w-full aspect-video rounded-[var(--radius)] bg-black " + className };
@@ -388,16 +405,18 @@ function VideoFrame({ p, kind, className = "", autoplay = false }) {
 
 // ── 시연 영상 탭 오른쪽: 고른 영상 ──
 function VideoDetail({ p, kind, S, onProject, setVideoId }) {
-  const url = videoUrl(p, kind);
-  const kindLabel = VIDEO_KINDS.find(k => k.id === kind).label;
+  const vids = projectVideos(p);
+  const item = findVideoItem(p, kind);
+  const url = item?.url || "";
+  const kindLabel = item?.label || "풀영상";
   return (
     <article className="fade" id={(kind === "shorts" ? "s-" : "v-") + p.id}>
       <p className="eyebrow">{S["name.video"]} · {kindLabel}</p>
       <h2 className="text-2xl font-extrabold mt-2">{p.title}</h2>
       {p.tagline && <p className="mt-2 leading-relaxed">{p.tagline}</p>}
-      <div className="mt-4 flex gap-2" role="group" aria-label="영상 종류">
-        {VIDEO_KINDS.map(k => {
-          const has = !!videoUrl(p, k.id);
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="영상 종류">
+        {vids.map(k => {
+          const has = !!k.url;
           return <button key={k.id} type="button" className="vbtn" aria-pressed={kind === k.id} disabled={!has}
             onClick={() => setVideoId(videoKey(p.id, k.id))}>{has ? "▶ " + k.label : k.label + " 준비 중"}</button>;
         })}
@@ -412,18 +431,18 @@ function VideoDetail({ p, kind, S, onProject, setVideoId }) {
   );
 }
 
-// ── 시연 영상 탭 왼쪽: 프로젝트마다 [풀영상] [쇼츠] ──
+// ── 시연 영상 탭 왼쪽: 프로젝트마다 [풀영상] [쇼츠] (+추가 영상) ──
 function LinksPanel({ projects, videoId, setVideoId }) {
   const sel = videoSel(videoId);
-  const rows = projects.filter(p => VIDEO_KINDS.some(k => videoUrl(p, k.id)));
+  const rows = projects.filter(p => projectVideos(p).some(k => !!k.url));
   return (
     <ul className="divide-y line border-y fade">
       {rows.map(p => (
         <li key={p.id} className="line row px-3 py-4 flex flex-wrap items-center gap-3 justify-between" aria-current={sel.id === p.id || undefined}>
           <span className="ink font-bold">{p.title}</span>
-          <span className="flex gap-2">
-            {VIDEO_KINDS.map(k => {
-              const has = !!videoUrl(p, k.id), on = sel.id === p.id && sel.kind === k.id;
+          <span className="flex flex-wrap gap-2">
+            {projectVideos(p).map(k => {
+              const has = !!k.url, on = sel.id === p.id && sel.kind === k.id;
               return <button key={k.id} type="button" className="vbtn" aria-pressed={on} disabled={!has}
                 title={has ? `${p.title} ${k.label} 보기` : `${k.label} 영상은 준비 중입니다`}
                 onClick={() => setVideoId(on ? null : videoKey(p.id, k.id))}>{has ? "▶ " + k.label : k.label + " 준비 중"}</button>;
@@ -480,6 +499,9 @@ function ProjectDetail({ p, S }) {
       <div className="mt-6 flex flex-wrap gap-2">
         <a href={`../doc.html?p=${encodeURIComponent(p.id)}`} className="btn primary">{S["name.doc"]}</a>
         <a href={`../project.html?p=${encodeURIComponent(p.id)}`} className="btn">{S["name.deck"]}</a>
+        {projectVideos(p).filter(k => k.url && k.id.startsWith("ex")).map(k => (
+          <a key={k.id} href={k.url} target="_blank" rel="noopener" className="btn"><YouTubeIcon />{k.label}</a>
+        ))}
         {p.links?.github && <a href={p.links.github} target="_blank" rel="noopener" className="btn" aria-label="GitHub" title="GitHub"><GitHubIcon /></a>}
       </div>
 
@@ -591,11 +613,14 @@ function Scene({ p, i, active, S, onPlay, onDetail }) {
         <p className="eyebrow">{S["en.project"]} {String(i + 1).padStart(2, "0")}</p>
         <h2 className="mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight">{p.title}</h2>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {VIDEO_KINDS.filter(k => videoUrl(p, k.id)).map(k => (
-            <button key={k.id} type="button" className="play" onClick={() => onPlay(p, k.id)} aria-label={`${p.title} ${k.id === "full" ? S["name.video"] : "쇼츠"} 재생`}>
-              <YouTubeIcon />{k.id === "full" ? S["name.video"] : "쇼츠"}
-            </button>
-          ))}
+          {projectVideos(p).filter(k => !!k.url).map(k => {
+            const btnLabel = k.sceneLabel || S["name.video"];
+            return (
+              <button key={k.id} type="button" className="play" onClick={() => onPlay(p, k.id)} aria-label={`${p.title} ${btnLabel} 재생`}>
+                <YouTubeIcon />{btnLabel}
+              </button>
+            );
+          })}
         </div>
         {p.tagline && <p className="ink mt-8 text-lg sm:text-xl font-bold max-w-2xl leading-snug">{p.tagline}</p>}
         {metaLine && <p className="mt-2 text-sm sm:text-[15px] max-w-2xl" style={{ color: "var(--body)" }}>{metaLine}</p>}
@@ -1051,10 +1076,10 @@ function AIWorkflowPanel() {
     { tier: "상위 모델 · Claude Opus", scope: "구조 설계 · 결합도 해소 · 아키텍처 판단", reason: "복잡한 의존성 분석에만 고비용 모델 집중 투입", case: "잘자요 v2 2차 구조 개선" },
     { tier: "중간 모델 · Claude Sonnet", scope: "일반 리팩터링 · 기능 포팅 · 모듈 분리", reason: "구현 품질과 토큰 비용의 균형 확보", case: "호떡 서바이버 MSW 포팅, 잘자요 1차" },
     { tier: "경량 모델 · Claude Haiku", scope: "상수 정리 · 스타일 치환 · 단순 반복 작업", reason: "정형 반복 작업에 저비용 모델 분배로 토큰 절감", case: "잘자요 72개 스크립트 스타일·상수 정리" },
-    { tier: "에이전트 워크플로우 · Antigravity", scope: "MSW 27개 모듈 리팩터링 · 설계 판단 · GC/프레임 최적화(P1~P9) · DataSet 연동", reason: "스킬·규칙·검증 루프를 결합해 대규모 모듈 분리·최적화·품질 검수를 체계화", case: "호떡 서바이버 MSW 버전 업데이트 · 포트폴리오 개편" },
+    { tier: "에이전트 워크플로우 · Antigravity", scope: "MSW 27개 모듈 리팩터링 · 설계 판단 · GC/프레임 최적화(P1-P9) · DataSet 연동", reason: "스킬·규칙·검증 루프를 결합해 대규모 모듈 분리·최적화·품질 검수를 체계화", case: "호떡 서바이버 MSW 버전 업데이트 · 포트폴리오 개편" },
   ];
   const ROLES = [
-    { proj: "호떡 서바이버 (MSW)", me: "Unity 원형 전체 구현, 피드백 정리, 워터마크·UI 비율 직접 검수, 아키텍처 방향 결정", ai: "MSW 포팅, 피드백 반영 및 버전 업데이트, 27개 모듈 분리(@Logic·@Component 상속·@Event 5종)·GC/프레임 최적화(P1~P9)·EnemyStats DataSet 연동", check: "원본 영상·기획서 대조, Maker 빌드·합성 5종 검증, ui_lint 경고 0건 확인" },
+    { proj: "호떡 서바이버 (MSW)", me: "Unity 원형 전체 구현, 피드백 정리, 워터마크·UI 비율 직접 검수, 아키텍처 방향 결정", ai: "MSW 포팅, 피드백 반영 및 버전 업데이트, 27개 모듈 분리(@Logic·@Component 상속·@Event 5종)·GC/프레임 최적화(P1-P9)·EnemyStats DataSet 연동", check: "원본 영상·기획서 대조, Maker 빌드·합성 5종 검증, ui_lint 경고 0건 확인" },
     { proj: "잘자요 v2", me: "style.md 기준 설계, 7개 묶음·모델 분배, 버그 TODO 11건 직접 판단, Unity 검증", ai: "기준 문서에 따른 72개 스크립트(80파일)·47개 씬/프리팹 반복 정리", check: "동결/약속 API 경계 분리, 충돌·컴파일 에러 0건 확인" },
     { proj: "ODDITY", me: "구르기 커브·Blend Tree·카메라·미션 설계, Git 씬/프리팹 충돌 머지", ai: "미션 UI·로비 배치 에디터 툴 초안, BGM 버그 원인 분석", check: "디버깅 속도 그래프 확인, 커밋·푸시 사람 전용 규칙 적용" },
     { proj: "애니멀 런", me: "기획·밸런스·전략 패턴·풀링·선분 충돌 핵심 로직 구현", ai: "프리팹 파이프라인, 맵 테마 청크·적 대량 제작 보조", check: "커밋 단위로 AI 작성 영역과 직접 작성 영역 분리 기록" },

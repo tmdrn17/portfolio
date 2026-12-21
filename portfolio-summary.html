@@ -168,7 +168,7 @@
         <td><b>호떡 서바이버</b><br/>2026.06~07 → 12</td>
         <td>Unity 6 (C#) →<br/><b>MSW (Lua · 학습 중)</b><br/>개인</td>
         <td>기획·구현 전체(Unity) + MSW 포팅 · 피드백 반영 및 버전 업데이트 · v5 모듈 리팩터링 주도</td>
-        <td>공간 분할·원형 충돌(v1) → <b>MSW 피드백 반영 및 버전 업데이트</b>(액티브 8·패시브 8·합성 5·적 150마리·장애물 청크·Separation) → <b>v5 리팩터링</b>(2,738줄→27개 모듈·@Event 5종·무기 @Component 상속·P1~P9 GC 최적화)</td>
+        <td>공간 분할·원형 충돌(v1) → <b>MSW 피드백 반영 및 버전 업데이트</b>(액티브 8·패시브 8·합성 5·적 150마리·장애물 청크·Separation) → <b>v5 리팩터링</b>(2,738줄→27개 모듈·@Event 5종·무기 @Component 상속·P1-P9 GC 최적화)</td>
       </tr>
       <tr>
         <td><b>잘자요 (v1 → v2)</b><br/>2022.10~23.10 → 26.11</td>
@@ -227,7 +227,7 @@
       <div class="st">AI 협업 · Claude Code · Antigravity</div>
       <ul>
         <li>기준 문서(style.md)·동결 API·세션 범위 제한(하네스) · 모델 난도별 분배로 토큰 비용 효율화</li>
-        <li>호떡 서바이버 MSW 2,738줄→27개 모듈 리팩터링·설계 판단(@Logic/@Component/@Event)·GC/프레임 최적화(P1~P9)·EnemyStats DataSet 연동</li>
+        <li>호떡 서바이버 MSW 2,738줄→27개 모듈 리팩터링·설계 판단(@Logic/@Component/@Event)·GC/프레임 최적화(P1-P9)·EnemyStats DataSet 연동</li>
         <li>워터마크·UI 비율·오버라이드 유실 직접 검수 및 재발 방지 규칙 축적</li>
       </ul>
     </div>
@@ -250,7 +250,7 @@
     </div>
     <div class="card-body">
       <div>
-        <img class="thumb" src="src/03-hotteok-survivor/images/hotteok_survivor_title.png" alt="호떡 서바이버" />
+        <img class="thumb" src="src/03-hotteok-survivor/images/msw_cover.png" alt="호떡 서바이버 MSW" />
         <div class="tags">
           <span class="tag">Unity 6</span><span class="tag">MSW·Lua</span><span class="tag">공간 분할·Separation</span>
           <span class="tag">27개 모듈</span><span class="tag">Component 상속</span><span class="tag">GC 최적화</span>
@@ -258,8 +258,8 @@
       </div>
       <ul class="bullets">
         <li><b>Unity 원형(v1):</b> 물리 엔진 없이 <code>Vector2Int</code> 공간 분할 격자(주변 9칸 제곱 거리 비교), <code>Hotteok</code> 추상 클래스 무기 3종, <code>HashSet&lt;Enemy&gt;</code> 다단히트 방지, 타일 9장 무한맵을 직접 구현.</li>
-        <li><b>MSW 포팅 · 피드백 반영 및 버전 업데이트:</b> "아이템·몬스터 부족"·"가판대 장애물" 피드백과 기획서를 기준으로 <b>15분 생존·동시 적 150마리·액티브 8+패시브 8+합성 5종·9×9 장애물 청크·공간 해시 Separation</b>으로 확장. 워터마크·UI 비율·예약 영역(<code>ui_lint</code> 0건) 직접 검수 및 Maker 빌드·합성 5종 검증.</li>
-        <li><b>AI 협업 리팩터링 · 최적화(v5):</b> AI(Claude Code·Antigravity)와 협업해 2,738줄 단일 갓 클래스를 27개 모듈(<code>@Logic</code> 6종·커스텀 <code>@Event</code> 5종·무기 <code>@Component</code> 상속 8종)로 분리하고, GC·프레임 최적화(P1~P9: 테이블/쿼리 버퍼 재사용·클로저 제거·프리 스택 풀·HUD 변경 시 갱신) 및 <code>EnemyStats</code> DataSet 연동을 구현.</li>
+        <li><b>MSW 포팅 · 피드백 반영 및 버전 업데이트:</b> "아이템·몬스터 부족"·"가판대 장애물" 피드백과 기획서를 기준으로 <b>15분 생존·동시 적 150마리·액티브 8+패시브 8+합성 5종·9×9 장애물 청크·공간 해시 Separation</b>으로 확장. 워터마크·UI 비율·예약 영역(<code>ui_lint</code> 0건) 직접 검수 및 Maker 빌드·합성 5종 검증. (<a href="https://youtu.be/T3LzXP0FY3g" target="_blank" style="color:#0b3d2e;font-weight:700;">MSW 시연 영상</a> · <a href="https://youtu.be/mtH2XpyyvIM" target="_blank" style="color:#0b3d2e;font-weight:700;">MSW 쇼츠</a>)</li>
+        <li><b>AI 협업 리팩터링 · 최적화(v5):</b> AI(Claude Code·Antigravity)와 협업해 2,738줄 단일 갓 클래스를 27개 모듈(<code>@Logic</code> 6종·커스텀 <code>@Event</code> 5종·무기 <code>@Component</code> 상속 8종)로 분리하고, GC·프레임 최적화(P1-P9: 테이블/쿼리 버퍼 재사용·클로저 제거·프리 스택 풀·HUD 변경 시 갱신) 및 <code>EnemyStats</code> DataSet 연동을 구현.</li>
       </ul>
     </div>
   </div>
@@ -404,7 +404,7 @@
       <tr><td><b>Claude Opus</b></td><td>구조 설계 · 결합도 해소</td><td>복잡한 아키텍처 판단에만 고비용 모델 집중</td><td>잘자요 v2 2차 구조</td></tr>
       <tr><td><b>Claude Sonnet</b></td><td>일반 리팩터링 · 기능 포팅</td><td>구현 품질과 토큰 비용의 균형 확보</td><td>호떡 MSW 포팅·잘자요 1차</td></tr>
       <tr><td><b>Claude Haiku</b></td><td>상수·스타일 일괄 정리</td><td>정형 반복 작업에 경량 모델 투입해 비용 절감</td><td>잘자요 72개 스타일 정리</td></tr>
-      <tr><td><b>Antigravity</b></td><td>MSW 27개 모듈 리팩터링 · 설계 판단 · GC 최적화(P1~P9) · DataSet 연동</td><td>스킬·규칙·검증 루프 결합으로 대규모 모듈 분리·최적화·검수 체계화</td><td>호떡 MSW 버전 업데이트·포트폴리오</td></tr>
+      <tr><td><b>Antigravity</b></td><td>MSW 27개 모듈 리팩터링 · 설계 판단 · GC 최적화(P1-P9) · DataSet 연동</td><td>스킬·규칙·검증 루프 결합으로 대규모 모듈 분리·최적화·검수 체계화</td><td>호떡 MSW 버전 업데이트·포트폴리오</td></tr>
     </tbody>
   </table>
 
@@ -417,7 +417,7 @@
       <tr>
         <td><b>호떡 서바이버</b></td>
         <td>Unity 원형 전체 구현, 피드백 정리, 워터마크·UI 직접 검수, 아키텍처 방향 결정</td>
-        <td>MSW 포팅, 피드백 반영·버전 업데이트, 27개 모듈 분리(@Logic·@Component·@Event)·GC 최적화(P1~P9)·DataSet 연동</td>
+        <td>MSW 포팅, 피드백 반영·버전 업데이트, 27개 모듈 분리(@Logic·@Component·@Event)·GC 최적화(P1-P9)·DataSet 연동</td>
         <td>원본 영상·기획서 대조, Maker 빌드·합성 5종 검증, ui_lint 경고 0건 확인</td>
       </tr>
       <tr>

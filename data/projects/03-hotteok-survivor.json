@@ -4,7 +4,7 @@
   "doc": "기술문서.md",
   "title": "호떡 서바이버",
   "tagline": "Unity 6 원형 구현부터 MSW 포팅 · 피드백 반영 및 버전 업데이트 · 27개 모듈 리팩터링(v5)까지 완주한 2D 탑다운 서바이버",
-  "cover": "images/hotteok_survivor_title.png",
+  "cover": "images/msw_cover.png",
   "team": {
     "type": "solo",
     "size": "개인",
@@ -24,13 +24,15 @@
     "Separation",
     "Component 상속",
     "커스텀 Event",
-    "GC 최적화(P1~P9)"
+    "GC 최적화(P1-P9)"
   ],
   "links": {
     "github": "https://github.com/tmdrn17/3rd-2D-Project-tmdrn17",
     "video": "https://youtu.be/uSAHcEE2BjQ",
     "extra": [
-      { "label": "쇼츠", "url": "https://youtu.be/peAk1_0UuUg" }
+      { "label": "쇼츠", "url": "https://youtu.be/peAk1_0UuUg" },
+      { "label": "MSW 시연 영상", "url": "https://youtu.be/T3LzXP0FY3g" },
+      { "label": "MSW 쇼츠", "url": "https://youtu.be/mtH2XpyyvIM" }
     ]
   },
   "intent": {
@@ -67,12 +69,17 @@
       "what": "Unity 원형(무기 3종·적 10마리·100초)을 MSW로 포팅하고 액티브 8종·패시브 8종·합성 스킬 5종·동시 적 150마리·15분 생존·9×9 장애물 청크로 확장했습니다.",
       "how": "테스트 피드백('아이템·몬스터 부족', '가판대 장애물')과 컨셉 기획서를 기준으로 피드백 반영 및 버전 업데이트를 진행하고, 공간 해시 격자 기반 적 분리(Separation)를 추가했습니다. AI 협업 결과의 워터마크·UI 비율 왜곡·예약 영역 겹침(ui_lint 경고 0건)을 직접 검수했습니다.",
       "why": "링크 하나로 즉시 공유하고 피드백을 주고받는 MSW 플랫폼을 직접 경험하며, Unity 원형의 물량·콘텐츠 한계를 실제 피드백 기반으로 끝까지 보완하기 위해 진행했습니다.",
-      "section": "5-2. MSW 포팅 및 피드백 반영·버전 업데이트 (2026.12)",
-      "image": null
+      "section": "5-2. MSW 포팅 및 피드백 반영·버전 업데이트",
+      "image": {
+        "src": "images/msw_gameplay_swarm.gif",
+        "w": 480,
+        "h": 252,
+        "caption": "MSW 물량 전투 — 공간 해시 Separation·유자 장판·장애물 청크"
+      }
     },
     {
       "title": "AI 협업 기반 27개 모듈 리팩터링 · 설계 판단 · GC 최적화 · DataSet 연동 (MSW v5)",
-      "what": "AI(Claude Code·Antigravity)와 협업해 책임 12가지·2,738줄 단일 로직을 Core·Events(5종)·Systems(6종)·Weapons(기반+자식 8종) 등 총 27개 파일로 분리하고, GC·프레임 최적화(P1~P9)와 EnemyStats DataSet 연동을 구현했습니다.",
+      "what": "AI(Claude Code·Antigravity)와 협업해 책임 12가지·2,738줄 단일 로직을 Core·Events(5종)·Systems(6종)·Weapons(기반+자식 8종) 등 총 27개 파일로 분리하고, GC·프레임 최적화(P1-P9)와 EnemyStats DataSet 연동을 구현했습니다.",
       "how": "적 150마리·투사체 수백 개는 OnUpdate 부하를 피하기 위해 역할별 @Logic 배열 갱신을 유지하고, 무기 8종만 기반 @Component(HotteokWeapon) 상속으로 분리했습니다. 매 프레임 적중은 직접 호출, 상태·처치·레벨업 등 저빈도 알림은 커스텀 @Event 5종으로 나누고, 격자·쿼리 버퍼·프리 스택 풀·HUD 변경 시 갱신으로 매 프레임 임시 테이블/클로저 생성을 제거했습니다.",
       "why": "문자열 if 사슬로 무기 1종 추가 시 5곳 이상을 고쳐야 했던 구조적 한계를 해소하고, MSW 공식 권장 아키텍처에 맞춰 유지보수성과 성능을 동시에 확보하기 위함이었습니다.",
       "section": "5. AI 협업",
@@ -111,25 +118,31 @@
       "title": "2,738줄 단일 로직의 결합도와 매 프레임 임시 테이블 GC 문제 (MSW v4 → v5)",
       "problem": "MSW 피드백 반영 및 버전 업데이트 과정에서 HotteokGameLogic 1개 파일에 책임 12가지·프로퍼티 91개·문자열 if 무기 분기가 몰려 수정 범위가 커졌고, 매 프레임 쿼리 테이블·클로저·HUD 문자열이 반복 생성됐습니다.",
       "cause": "빠른 포팅과 피드백 확장을 단일 @Logic 파일 안에서 누적 진행해 책임과 데이터 경계가 분리되지 않았습니다.",
-      "solution": "AI 협업으로 27개 모듈(Core 3·Events 5·Systems 6·Player/Progression/UI 3·Weapons 10)로 분리하고, 무기 8종은 HotteokWeapon Component 상속으로 전환했습니다. P1~P9(테이블 캐시·격자/쿼리 버퍼 재사용·클로저 제거·프리 스택 풀·HUD 변경 시 갱신)와 EnemyStats DataSet 연동을 적용했습니다.",
+      "solution": "AI 협업으로 27개 모듈(Core 3·Events 5·Systems 6·Player/Progression/UI 3·Weapons 10)로 분리하고, 무기 8종은 HotteokWeapon Component 상속으로 전환했습니다. P1-P9(테이블 캐시·격자/쿼리 버퍼 재사용·클로저 제거·프리 스택 풀·HUD 변경 시 갱신)와 EnemyStats DataSet 연동을 적용했습니다.",
       "result": "무기 추가·수정 범위가 개별 자식 컴포넌트로 국소화되었고, 매 프레임 임시 테이블·클로저·불필요한 HUD 문자열 생성을 제거했습니다.",
       "lesson": "엔진의 생명주기 비용(OnUpdate·GC)을 이해하고, 개체 수가 많은 시스템은 배열 매니저(@Logic), 개체 수가 적고 다형성이 필요한 무기만 @Component 상속으로 나누는 기준을 체득했습니다.",
       "section": "5. AI 협업"
     }
   ],
   "screenshots": [
-    { "src": "images/gameplay.gif", "w": 560, "h": 296, "caption": "적이 몰려오고 돈다발이 흩어진 플레이 화면" },
-    { "src": "images/levelup.gif", "w": 560, "h": 296, "caption": "레벨업 — 일반 · 팥 · 딸기 호떡 중 하나를 골라 획득 · 강화" },
-    { "src": "images/pat_hotteok.gif", "w": 400, "h": 211, "caption": "팥 호떡 — 레벨업에서 골라 적을 관통" },
-    { "src": "images/ddalgi_hotteok.gif", "w": 400, "h": 211, "caption": "딸기 호떡 — 레벨업에서 골라 플레이어 주위를 회전" },
-    { "src": "images/game_clear.gif", "w": 560, "h": 296, "caption": "100초를 버텨 게임 클리어 (레벨 3)" }
+    { "src": "images/msw_gameplay_swarm.gif", "w": 480, "h": 252, "caption": "MSW 물량 전투 — 공간 해시 Separation·유자 장판·장애물 청크" },
+    { "src": "images/msw_ssuk_hotteok.gif", "w": 440, "h": 244, "caption": "쑥 호떡 — 가장 튼튼한 적에게 강력 단발 피해 + 넉백" },
+    { "src": "images/msw_choco_hotteok.gif", "w": 440, "h": 244, "caption": "초코 호떡 — 광역 초코 웅덩이로 범위 내 적 감속" },
+    { "src": "images/msw_ice_hotteok.gif", "w": 440, "h": 232, "caption": "아이스크림 호떡 — 주변 적 광역 빙결" },
+    { "src": "images/msw_yuja_hotteok.gif", "w": 440, "h": 232, "caption": "유자청 호떡 — 도트 데미지 장판 생성" },
+    { "src": "images/msw_mochi_hotteok.gif", "w": 440, "h": 232, "caption": "납작 모찌 — 적 사이를 튕기며 끈적 감속" },
+    { "src": "images/msw_stall_battle.png", "w": 960, "h": 504, "caption": "MSW 가판대·수레 장애물 및 엘리트 전투 화면" },
+    { "src": "images/msw_levelup_4cards.png", "w": 960, "h": 504, "caption": "MSW 레벨업 4장 카드 UI — 납작 모찌·흑설탕·팥 호떡·아이스크림 호떡" },
+    { "src": "images/msw_levelup.png", "w": 960, "h": 504, "caption": "MSW 레벨업 3장 카드 UI — 강풍기·식용유·딸기 호떡" },
+    { "src": "images/gameplay.gif", "w": 560, "h": 296, "caption": "Unity 원형(v1) — 적이 몰려오고 돈다발이 흩어진 플레이 화면" },
+    { "src": "images/levelup.gif", "w": 560, "h": 296, "caption": "Unity 원형(v1) — 레벨업 호떡 3종 획득 · 강화" }
   ],
   "retro": {
     "section": "6. 회고",
     "achieved": [
       "Unity v1에서 격자 기반 충돌, 무한맵, 호떡 3종과 난이도 상승 루프를 혼자 완성했습니다.",
       "MSW 포팅 · 피드백 반영 및 버전 업데이트에서 액티브 8종·패시브 8종·합성 5종·동시 적 150마리·9×9 장애물 청크·공간 해시 Separation까지 확장하고, Maker 빌드·LSP 오류 0건 및 합성 5종 발동을 검증했습니다.",
-      "AI 협업(Claude Code·Antigravity)으로 2,738줄 단일 갓 클래스를 27개 모듈(커스텀 @Event 5종·무기 @Component 상속 8종·시스템 @Logic 6종)로 리팩터링하고, GC·프레임 최적화(P1~P9)와 EnemyStats DataSet 연동을 구현했습니다."
+      "AI 협업(Claude Code·Antigravity)으로 2,738줄 단일 갓 클래스를 27개 모듈(커스텀 @Event 5종·무기 @Component 상속 8종·시스템 @Logic 6종)로 리팩터링하고, GC·프레임 최적화(P1-P9)와 EnemyStats DataSet 연동을 구현했습니다."
     ],
     "regrets": [
       "Unity v1 단계에서 동시 적 수(10마리)와 무기(3종)가 부족했던 점은 MSW 피드백 반영 및 버전 업데이트로 해소했으나, Unity Profiler 기반 충돌 연산 전후 정량 수치는 추가 측정이 필요합니다.",

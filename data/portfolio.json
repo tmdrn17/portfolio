@@ -101,7 +101,7 @@
           "project": "04-jaljayo"
         },
         {
-          "text": "호떡 서바이버 MSW 2,738줄 단일 로직을 27개 모듈(@Logic 6·@Event 5·무기 @Component 상속 8)로 리팩터링하고 설계 판단·GC/프레임 최적화(P1~P9)·EnemyStats DataSet 연동 수행",
+          "text": "호떡 서바이버 MSW 2,738줄 단일 로직을 27개 모듈(@Logic 6·@Event 5·무기 @Component 상속 8)로 리팩터링하고 설계 판단·GC/프레임 최적화(P1-P9)·EnemyStats DataSet 연동 수행",
           "project": "03-hotteok-survivor"
         },
         {
